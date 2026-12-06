@@ -6,7 +6,7 @@
   <meta name="google-site-verification" content="dackPaRMVnyTjlQRMZJrnrF19jV-6gya2DAyiTnQakw" />
 
   <title>入名忘のホームページ</title>
-  <meta name="description" content="入名忘（いなぼ）の公式ホームページです。プロフィールや各種SNSリンク、お知らせなどをまとめています。">
+  <meta name="description" content="いなぼ（入名忘）の公式ホームページ。ピクトセンス「入名忘Room(雑談お絵かき)」オーナー。趣味のお絵かき・音楽・ガジェット・SNSリンクなどをまとめています。">
   <link rel="canonical" href="https://inabonohomepage.github.io/">
 
   <!-- SNSシェア用（OGP） -->
@@ -14,7 +14,7 @@
   <meta property="og:title" content="入名忘のホームページ">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://inabonohomepage.github.io/">
-  <meta property="og:description" content="入名忘（いなぼ）の公式ホームページです。プロフィールや各種リンクを掲載しています。">
+  <meta property="og:description" content="Inabo's Personal Website — 入名忘のホームページにようこそ。">
   <meta name="twitter:card" content="summary">
 
   <!-- Google検索向け 構造化データ -->
@@ -29,40 +29,43 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --sky-top: #0066cc;
-      --sky-mid: #1fb6ff;
-      --sky-low: #b8f2ff;
-      --meadow-1: #7be346;
-      --meadow-2: #24a83b;
-      --accent: #0088ee;
-      --accent-light: #64d8ff;
-      --window-glow: rgba(0, 174, 255, 0.45);
+      --bg: #f6f6f3;
+      --bg-mesh-1: rgba(37, 99, 235, 0.08);
+      --bg-mesh-2: rgba(16, 185, 129, 0.07);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-muted: #efefeb;
+      --border: rgba(17, 24, 39, 0.09);
+      --border-strong: rgba(17, 24, 39, 0.16);
+      --text: #121417;
+      --text-sub: #5a6169;
+      --text-faint: #9ca3af;
+      --accent: #2457d6;
+      --accent-soft: rgba(36, 87, 214, 0.09);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 36px rgba(15, 23, 42, 0.07);
     }
 
-    body.theme-eco {
-      --sky-top: #007a5e;
-      --sky-mid: #28d19c;
-      --sky-low: #d0ffef;
-      --meadow-1: #9af249;
-      --meadow-2: #1f9d4b;
-      --accent: #0ea56b;
-      --accent-light: #72f0be;
-      --window-glow: rgba(36, 209, 156, 0.45);
-    }
-
-    body.theme-aurora {
-      --sky-top: #1a2d7c;
-      --sky-mid: #2894e6;
-      --sky-low: #b3f0e8;
-      --meadow-1: #5be09e;
-      --meadow-2: #178a82;
-      --accent: #2277dd;
-      --accent-light: #76e3ff;
-      --window-glow: rgba(91, 224, 158, 0.45);
+    html.dark {
+      --bg: #0b0d11;
+      --bg-mesh-1: rgba(59, 130, 246, 0.14);
+      --bg-mesh-2: rgba(16, 185, 129, 0.09);
+      --surface: rgba(21, 25, 33, 0.82);
+      --surface-solid: #151921;
+      --surface-muted: #1c222d;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f3f4f6;
+      --text-sub: #9aa3b2;
+      --text-faint: #525b6c;
+      --accent: #6094ff;
+      --accent-soft: rgba(96, 148, 255, 0.14);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 18px 46px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -76,902 +79,1030 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 22px 12px 76px;
-      font-family: "Segoe UI", "M PLUS Rounded 1c", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
-      color: #0e2439;
-      line-height: 1.65;
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--sky-low) 78%, #eafcff 100%);
-      background-attachment: fixed;
+      font-family: "Plus Jakarta Sans", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      position: relative;
       overflow-x: hidden;
-      transition: background 0.5s ease;
     }
 
-    /* 背景の光とオーロラ・草原丘 */
-    .aero-bg {
+    /* 背景の柔らかな光のグラデーション */
+    .ambient-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      overflow: hidden;
       z-index: 0;
-    }
-
-    .sun-flare {
-      position: absolute;
-      top: -120px;
-      right: -80px;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(210,248,255,0.45) 35%, rgba(255,255,255,0) 72%);
-    }
-
-    .aurora-arc {
-      position: absolute;
-      top: -20%;
-      left: -15%;
-      width: 130%;
-      height: 65%;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(255,255,255,0.32) 0%, rgba(160,245,255,0.12) 48%, transparent 70%);
-      transform: rotate(-10deg);
-    }
-
-    .hills-svg {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 240px;
-      display: block;
-    }
-
-    /* 浮かぶシャボン玉（水滴バブル） */
-    .bubble {
-      position: absolute;
-      border-radius: 50%;
       background:
-        radial-gradient(circle at 30% 28%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.45) 16%, rgba(255,255,255,0.08) 55%, rgba(255,255,255,0.48) 100%);
-      box-shadow:
-        inset 0 2px 6px rgba(255,255,255,0.85),
-        0 6px 18px rgba(0, 80, 150, 0.16);
-      border: 1px solid rgba(255,255,255,0.7);
-      animation: floatBubble 14s ease-in-out infinite;
+        radial-gradient(640px 420px at 85% 8%, var(--bg-mesh-1), transparent 70%),
+        radial-gradient(560px 420px at 10% 75%, var(--bg-mesh-2), transparent 70%);
     }
 
-    .b1 { width: 92px; height: 92px; left: 6%; top: 14%; animation-duration: 13s; }
-    .b2 { width: 54px; height: 54px; left: 16%; top: 58%; animation-duration: 10s; animation-delay: -3s; }
-    .b3 { width: 118px; height: 118px; right: 5%; top: 22%; animation-duration: 16s; animation-delay: -5s; }
-    .b4 { width: 64px; height: 64px; right: 14%; bottom: 20%; animation-duration: 11s; animation-delay: -2s; }
-    .b5 { width: 38px; height: 38px; left: 48%; top: 8%; animation-duration: 9s; animation-delay: -4s; }
-
-    @keyframes floatBubble {
-      0%, 100% { transform: translateY(0px) translateX(0px); }
-      50% { transform: translateY(-18px) translateX(8px); }
+    /* トップナビゲーション */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      border-bottom: 1px solid var(--border);
     }
 
-    /* メイン配置 */
-    .desktop-wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 880px;
+    .header-inner {
+      max-width: 860px;
       margin: 0 auto;
-    }
-
-    /* Aero Glass ウィンドウ枠 */
-    .aero-window {
-      border-radius: 14px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(220,244,255,0.44) 100%);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(255,255,255,0.88);
-      box-shadow:
-        0 18px 46px rgba(0, 42, 92, 0.35),
-        0 0 28px var(--window-glow),
-        inset 0 1px 0 rgba(255,255,255,0.95);
-      padding: 8px;
-      transition: all 0.28s ease;
-    }
-
-    .aero-window.wide {
-      max-width: 100%;
-    }
-
-    .aero-window.minimized .window-body {
-      display: none;
-    }
-
-    /* ウィンドウ上部のタイトルバー */
-    .title-bar {
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-trigger {
+      display: inline-flex;
+      align-items: center;
       gap: 10px;
-      padding: 6px 8px 10px;
-      user-select: none;
-    }
-
-    .title-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .title-icon {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
-    }
-
-    .title-text {
-      font-size: 14px;
-      font-weight: 700;
-      color: #092642;
-      text-shadow: 0 0 10px rgba(255,255,255,0.95), 0 1px 2px rgba(255,255,255,0.9);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .win-controls {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .win-btn {
-      width: 28px;
-      height: 22px;
-      border-radius: 5px;
-      border: 1px solid rgba(0, 45, 90, 0.45);
-      background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(215,235,255,0.55) 48%, rgba(160,205,245,0.65) 52%, rgba(210,238,255,0.8) 100%);
-      color: #0e2c4d;
-      font-size: 12px;
-      font-weight: 700;
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
       cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .monogram {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--text);
+      color: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 1px 2px rgba(0,0,0,0.18);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      transition: transform 0.15s ease, background-color 0.2s ease;
     }
 
-    .win-btn:hover {
-      filter: brightness(1.08);
+    .brand-trigger:active .monogram {
+      transform: scale(0.9);
     }
 
-    .win-btn.close {
-      width: 38px;
-      color: #ffffff;
-      text-shadow: 0 1px 1px rgba(0,0,0,0.45);
-      border-color: rgba(120, 20, 20, 0.65);
-      background: linear-gradient(180deg, #ff9b9b 0%, #ef5959 48%, #c92626 52%, #e64949 100%);
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
 
-    /* ウィンドウ内部コンテンツ領域 */
-    .window-body {
-      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(242,250,255,0.88) 100%);
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      width: 34px;
+      height: 34px;
       border-radius: 9px;
-      border: 1px solid rgba(115, 175, 220, 0.65);
-      box-shadow: inset 0 1px 4px rgba(0, 60, 120, 0.12);
-      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    /* 光沢ヘッダー（アクアバナー） */
-    .hero-banner {
-      position: relative;
-      padding: 26px 22px 24px;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--sky-top) 0%, var(--accent) 55%, var(--accent-light) 100%);
-      border-bottom: 1px solid rgba(0, 80, 150, 0.35);
-      overflow: hidden;
+    .theme-btn:hover {
+      border-color: var(--border-strong);
     }
 
-    /* 上半分のガラス反射 */
-    .hero-banner::before {
-      content: "";
-      position: absolute;
-      left: -5%;
-      right: -5%;
-      top: -10px;
-      height: 56%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.12) 100%);
-      border-radius: 0 0 50% 50%;
-      pointer-events: none;
+    .theme-btn:active {
+      transform: scale(0.92);
     }
 
-    .hero-inner {
+    /* メインコンテナ */
+    .container {
       position: relative;
       z-index: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
     }
 
-    .hero-brand {
-      display: flex;
-      align-items: center;
-      gap: 16px;
+    /* ヒーローセクション */
+    .hero {
+      padding: 12px 0 38px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .aero-orb-logo {
-      width: 68px;
-      height: 68px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 6px 12px rgba(0, 40, 90, 0.35));
+    .hero-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--accent);
+      display: inline-block;
     }
 
     .hero-title {
       margin: 0;
-      font-size: 26px;
+      font-size: clamp(28px, 5vw, 42px);
       font-weight: 700;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 6px rgba(0, 35, 80, 0.45);
+      letter-spacing: -0.03em;
+      line-height: 1.22;
     }
 
-    .hero-sub {
-      margin: 4px 0 0;
-      font-size: 13.5px;
-      color: rgba(255,255,255,0.94);
-      text-shadow: 0 1px 3px rgba(0, 35, 80, 0.4);
+    .hero-subtitle {
+      margin: 8px 0 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-sub);
+      letter-spacing: 0.02em;
     }
 
-    /* テーマ切り替えジェルボタン群 */
-    .theme-switcher {
+    .welcome-note {
+      margin: 24px 0 0;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      font-size: 14.5px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* セクション見出し */
+    .section {
+      padding-top: 38px;
+    }
+
+    .section-header {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.24);
-      border: 1px solid rgba(255,255,255,0.55);
-      border-radius: 999px;
-      padding: 5px 10px;
-      backdrop-filter: blur(8px);
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
     }
 
-    .theme-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    .section-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-sub);
+      letter-spacing: 0.08em;
     }
 
-    .gel-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.9);
-      cursor: pointer;
-      position: relative;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.25), inset 0 2px 4px rgba(255,255,255,0.8);
-      transition: transform 0.15s ease;
-    }
-
-    .gel-dot:hover { transform: scale(1.12); }
-    .gel-dot.sky { background: linear-gradient(180deg, #74e0ff 0%, #0078e7 100%); }
-    .gel-dot.eco { background: linear-gradient(180deg, #98f766 0%, #109e4e 100%); }
-    .gel-dot.aurora { background: linear-gradient(180deg, #7ceeff 0%, #2446b8 100%); }
-
-    /* コンテンツグリッド */
-    .content-pad {
-      padding: 20px;
+    /* Bento カード */
+    .bento-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .left-stack {
-      display: flex;
-      flex-direction: column;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 16px;
     }
 
-    /* ガラスカード */
-    .glass-card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(241,249,255,0.9) 100%);
-      border: 1px solid #b5d9f2;
-      border-radius: 10px;
-      box-shadow:
-        0 4px 12px rgba(0, 72, 136, 0.08),
-        inset 0 1px 0 #ffffff;
-      overflow: hidden;
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card-head {
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-title {
+      margin: 0 0 16px;
+      font-size: 15px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 14px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #0b3966;
-      background: linear-gradient(180deg, #ffffff 0%, #e1f3ff 49%, #cceaff 51%, #e8f6ff 100%);
-      border-bottom: 1px solid #b5d9f2;
     }
 
-    .card-body {
-      padding: 14px 16px;
-      font-size: 14px;
+    .profile-meta {
+      display: grid;
+      gap: 12px;
     }
 
-    .info-rows {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .info-rows li {
+    .meta-row {
       display: flex;
-      gap: 8px;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(155, 200, 232, 0.45);
+      flex-direction: column;
+      gap: 2px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .info-rows li:last-child {
+    .meta-row:last-child {
+      padding-bottom: 0;
       border-bottom: none;
     }
 
-    .info-key {
-      min-width: 90px;
-      font-weight: 700;
-      color: #145b96;
-      flex-shrink: 0;
+    .meta-key {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-faint);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    /* アクア光沢リンクボタン */
-    .aqua-links {
+    .meta-val {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* 趣味タイル（ピルではなく洗練された角丸タイル） */
+    .hobby-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .aqua-btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 12px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 1px 2px rgba(0, 35, 70, 0.55);
-      border: 1px solid rgba(0, 70, 140, 0.55);
-      background: linear-gradient(180deg, #8ee5ff 0%, #2ab5f7 48%, #0082d9 52%, #1ca7f0 100%);
-      box-shadow:
-        0 4px 10px rgba(0, 110, 200, 0.28),
-        inset 0 1px 1px rgba(255,255,255,0.9);
-      transition: transform 0.14s ease, filter 0.14s ease;
-    }
-
-    .aqua-btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .aqua-btn:active {
-      transform: translateY(1px);
-    }
-
-    .aqua-btn.green {
-      border-color: rgba(15, 105, 45, 0.6);
-      background: linear-gradient(180deg, #b8ff78 0%, #58d638 48%, #1e9e2b 52%, #42c949 100%);
-      box-shadow: 0 4px 10px rgba(30, 158, 43, 0.25), inset 0 1px 1px rgba(255,255,255,0.9);
-    }
-
-    .aqua-btn.orange {
-      border-color: rgba(155, 75, 0, 0.6);
-      background: linear-gradient(180deg, #ffd88a 0%, #ff9d2e 48%, #e06b00 52%, #f78c1e 100%);
-      box-shadow: 0 4px 10px rgba(224, 107, 0, 0.25), inset 0 1px 1px rgba(255,255,255,0.9);
-    }
-
-    .aqua-btn.glass-silver {
-      color: #0e3860;
-      text-shadow: 0 1px 0 #ffffff;
-      border-color: #93bedc;
-      background: linear-gradient(180deg, #ffffff 0%, #e5f3fc 48%, #cce6f8 52%, #eaf6ff 100%);
-      box-shadow: 0 4px 10px rgba(0, 75, 135, 0.14), inset 0 1px 1px #ffffff;
-    }
-
-    /* 右サイド：Vista風デスクトップガジェット */
-    .gadget-stack {
+    .hobby-tile {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 6px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .orb-gadget {
-      text-align: center;
-      padding: 18px 14px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, rgba(220,247,255,0.85) 0%, rgba(255,255,255,0.95) 100%);
-      border: 1px solid #9fd2f2;
-      box-shadow: 0 5px 14px rgba(0, 95, 170, 0.12), inset 0 1px 0 #ffffff;
+    .hobby-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
     }
 
-    .interactive-orb {
-      width: 112px;
-      height: 112px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 35% 25%, #d6fbff 0%, #39c6ff 38%, #006dd9 82%, #004399 100%);
-      box-shadow:
-        0 10px 22px rgba(0, 105, 205, 0.36),
-        inset 0 -8px 14px rgba(120, 240, 255, 0.55),
-        inset 0 2px 6px rgba(255,255,255,0.9);
-      border: 2px solid rgba(255,255,255,0.88);
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .hobby-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--accent);
     }
 
-    /* 上半分のリアルなガラスハイライト */
-    .interactive-orb::before {
-      content: "";
-      position: absolute;
-      top: 6px;
-      left: 16%;
-      width: 68%;
-      height: 44%;
-      border-radius: 50%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.05) 100%);
-      pointer-events: none;
-    }
-
-    .interactive-orb:hover {
-      transform: scale(1.04);
-    }
-
-    .interactive-orb.pulse {
-      animation: orbPop 0.35s ease-out;
-    }
-
-    @keyframes orbPop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.13); }
-      100% { transform: scale(1); }
-    }
-
-    .orb-kanji {
-      position: relative;
-      z-index: 1;
-      font-size: 30px;
+    .hobby-name {
+      font-size: 13.5px;
       font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 2px 8px rgba(0, 35, 90, 0.55);
     }
 
-    .orb-caption {
-      font-size: 11.5px;
-      color: #2f6c99;
-      margin: 0 0 10px;
+    /* リンク一覧 */
+    .links-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
     }
 
-    .aero-speech {
-      background: linear-gradient(180deg, #ffffff 0%, #e7f6ff 100%);
-      border: 1px solid #96cbeb;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 13px;
-      color: #0e3558;
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 1px 2px rgba(0, 80, 140, 0.08);
-    }
-
-    .news-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      font-size: 13px;
-    }
-
-    .news-list li {
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(155, 200, 232, 0.45);
-    }
-
-    .news-list li:last-child {
-      border-bottom: none;
-    }
-
-    .news-date {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #ffffff;
-      background: linear-gradient(180deg, #4cc3ff 0%, #007ee0 100%);
-      padding: 1px 7px;
-      border-radius: 999px;
-      margin-right: 6px;
-    }
-
-    /* 下部 Aero タスクバー */
-    .taskbar {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 50px;
-      z-index: 50;
+    .link-card {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px;
-      background: linear-gradient(180deg, rgba(20, 48, 82, 0.72) 0%, rgba(8, 22, 42, 0.88) 48%, rgba(4, 14, 28, 0.92) 52%, rgba(16, 42, 74, 0.85) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(255,255,255,0.55);
-      box-shadow: 0 -4px 20px rgba(0, 15, 40, 0.35);
-      color: #ffffff;
+      gap: 12px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .taskbar-left {
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .link-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 12px;
       min-width: 0;
     }
 
-    .start-orb {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
+    .link-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      border: 1.5px solid rgba(255,255,255,0.85);
-      background: radial-gradient(circle at 35% 28%, #b9ffcf 0%, #28c76f 42%, #0072bc 88%);
-      box-shadow: 0 0 14px rgba(72, 224, 255, 0.7), inset 0 2px 4px rgba(255,255,255,0.9);
-      color: #ffffff;
+      color: var(--text);
+    }
+
+    .link-name {
+      font-size: 14px;
       font-weight: 700;
+    }
+
+    .link-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .link-status {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-faint);
+      flex-shrink: 0;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 10px;
       font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* フッター */
+    .site-footer {
+      margin-top: 56px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+
+    .secret-hint {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: var(--text-faint);
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
+    }
+
+    .secret-hint:hover {
+      opacity: 1;
+    }
+
+    /* 隠しミニゲーム モーダル */
+    .game-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 14, 22, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .game-overlay.open {
+      display: flex;
+    }
+
+    .game-modal {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .game-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .game-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .game-close {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       cursor: pointer;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .task-pills {
+    .game-stats {
       display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-    }
-
-    .task-pill {
-      padding: 5px 11px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #ffffff;
-      text-decoration: none;
-      white-space: nowrap;
-      border: 1px solid rgba(255,255,255,0.38);
-      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.16) 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
-    }
-
-    .task-pill:hover {
-      background: linear-gradient(180deg, rgba(130,220,255,0.5) 0%, rgba(40,150,235,0.35) 100%);
-    }
-
-    .tray-clock {
-      text-align: right;
-      font-size: 11.5px;
-      line-height: 1.25;
-      color: #e6f5ff;
-      padding-left: 10px;
-      border-left: 1px solid rgba(255,255,255,0.22);
-      flex-shrink: 0;
-    }
-
-    .window-footer {
-      text-align: center;
-      padding: 12px 16px 14px;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
       font-size: 12px;
-      color: #366894;
-      background: rgba(226, 244, 255, 0.72);
-      border-top: 1px solid #c2e0f5;
+      color: var(--text-sub);
+      margin-bottom: 10px;
     }
 
-    /* スマホ最適化 */
+    .canvas-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      touch-action: none;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 320px;
+    }
+
+    .game-over-screen {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.84);
+      color: #ffffff;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .game-over-screen.show {
+      display: flex;
+    }
+
+    .game-btn {
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .game-guide {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    /* スマホ対応 */
     @media (max-width: 720px) {
-      body {
-        padding: 12px 8px 66px;
+      .container {
+        padding: 28px 16px 52px;
       }
 
-      .content-pad {
-        grid-template-columns: 1fr;
-        padding: 14px;
-      }
-
-      .hero-banner {
-        padding: 20px 16px;
-      }
-
-      .hero-title {
-        font-size: 21px;
-      }
-
-      .aero-orb-logo {
-        width: 54px;
-        height: 54px;
-      }
-
-      .aqua-links {
+      .bento-grid {
         grid-template-columns: 1fr;
       }
 
-      .task-pill {
-        padding: 5px 8px;
-        font-size: 11.5px;
+      .links-list {
+        grid-template-columns: 1fr;
+      }
+
+      .header-nav {
+        gap: 12px;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
 
-  <!-- 背景の空・オーロラ・泡・草原 -->
-  <div class="aero-bg" aria-hidden="true">
-    <div class="sun-flare"></div>
-    <div class="aurora-arc"></div>
-    <div class="bubble b1"></div>
-    <div class="bubble b2"></div>
-    <div class="bubble b3"></div>
-    <div class="bubble b4"></div>
-    <div class="bubble b5"></div>
+  <!-- ナビゲーション -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand-trigger" id="secretTrigger" type="button" aria-label="入名忘ロゴ">
+        <span class="monogram">稲</span>
+        <span class="brand-name">入名忘</span>
+      </button>
 
-    <svg class="hills-svg" viewBox="0 0 1440 240" preserveAspectRatio="none">
-      <defs>
-        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#9cf765" stop-opacity="0.72"/>
-          <stop offset="100%" stop-color="#2bb856" stop-opacity="0.9"/>
-        </linearGradient>
-        <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#7ef043" stop-opacity="0.92"/>
-          <stop offset="100%" stop-color="#198c39" stop-opacity="0.98"/>
-        </linearGradient>
-      </defs>
-      <path d="M0,130 C320,30 680,210 1060,110 C1240,65 1360,85 1440,120 L1440,240 L0,240 Z" fill="url(#hillBack)"/>
-      <path d="M0,175 C260,115 540,225 900,150 C1140,100 1320,135 1440,165 L1440,240 L0,240 Z" fill="url(#hillFront)"/>
-    </svg>
-  </div>
-
-  <div class="desktop-wrap" id="top">
-    <div class="aero-window" id="mainWindow">
-
-      <!-- Vista/7風 ガラスタイトルバー -->
-      <div class="title-bar">
-        <div class="title-left">
-          <svg class="title-icon" viewBox="0 0 32 32" aria-hidden="true">
-            <defs>
-              <radialGradient id="miniOrb" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#e3fcff"/>
-                <stop offset="45%" stop-color="#29bfff"/>
-                <stop offset="100%" stop-color="#0055b8"/>
-              </radialGradient>
-            </defs>
-            <circle cx="16" cy="16" r="14" fill="url(#miniOrb)" stroke="#ffffff" stroke-width="1.5"/>
-            <ellipse cx="16" cy="10" rx="9" ry="5" fill="rgba(255,255,255,0.65)"/>
+      <nav class="header-nav">
+        <a href="#profile" class="nav-link">Profile</a>
+        <a href="#links" class="nav-link">Links</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="テーマ切替">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <span class="title-text">入名忘のホームページ — Aqua Portal 2007</span>
-        </div>
+        </button>
+      </nav>
+    </div>
+  </header>
 
-        <div class="win-controls">
-          <button class="win-btn" id="minBtn" type="button" title="たたむ">─</button>
-          <button class="win-btn" id="maxBtn" type="button" title="サイズ切替">□</button>
-          <button class="win-btn close" id="resetBtn" type="button" title="もとに戻す">×</button>
-        </div>
+  <main class="container">
+    <!-- ヒーロー -->
+    <section class="hero">
+      <p class="hero-eyebrow">Inabo's Personal Website</p>
+      <h1 class="hero-title">入名忘のホームページ</h1>
+      <p class="hero-subtitle">いなぼ / 雑談お絵かきコミュニティ「入名忘Room」オーナー</p>
+
+      <div class="welcome-note">
+        入名忘のホームページにようこそ‼️
+      </div>
+    </section>
+
+    <!-- 01 プロフィール -->
+    <section class="section" id="profile">
+      <div class="section-header">
+        <span class="section-label">01 / PROFILE</span>
       </div>
 
-      <div class="window-body">
-        <!-- 光沢ヘッダー -->
-        <header class="hero-banner">
-          <div class="hero-inner">
-            <div class="hero-brand">
-              <!-- Frutiger Aero 地球・水滴ロゴ -->
-              <svg class="aero-orb-logo" viewBox="0 0 100 100" aria-hidden="true">
-                <defs>
-                  <radialGradient id="globeGrad" cx="35%" cy="28%" r="72%">
-                    <stop offset="0%" stop-color="#e8fdff"/>
-                    <stop offset="35%" stop-color="#3cd0ff"/>
-                    <stop offset="78%" stop-color="#0074e4"/>
-                    <stop offset="100%" stop-color="#003d8f"/>
-                  </radialGradient>
-                  <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#c6ff70"/>
-                    <stop offset="100%" stop-color="#19a838"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="50" cy="50" r="44" fill="url(#globeGrad)" stroke="rgba(255,255,255,0.9)" stroke-width="3"/>
-                <path d="M24,62 C24,42 48,30 74,34 C72,58 52,76 24,62 Z" fill="url(#leafGrad)" opacity="0.92"/>
-                <path d="M18,52 C35,44 62,48 84,38" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="3" stroke-linecap="round"/>
-                <ellipse cx="50" cy="25" rx="28" ry="14" fill="rgba(255,255,255,0.62)"/>
+      <div class="bento-grid">
+        <div class="card">
+          <h2 class="card-title">About</h2>
+          <div class="profile-meta">
+            <div class="meta-row">
+              <span class="meta-key">Name</span>
+              <span class="meta-val">いなぼ（入名忘）</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Status</span>
+              <span class="meta-val">学生</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Pictsense</span>
+              <span class="meta-val">ピクトセンスユーザー / 「入名忘Room(雑談お絵かき)」オーナー</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Hobbies</h2>
+          <div class="hobby-grid">
+            <div class="hobby-tile">
+              <svg class="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path d="M2 2l7.586 7.586"></path>
               </svg>
-              <div>
-                <h1 class="hero-title">入名忘のホームページ</h1>
-                <p class="hero-sub">Welcome to Inabo's Aqua &amp; Sky Personal Web Space</p>
-              </div>
+              <span class="hobby-name">お絵かき</span>
             </div>
 
-            <div class="theme-switcher">
-              <span class="theme-label">カラー:</span>
-              <button class="gel-dot sky" type="button" data-theme="" aria-label="アクアブルー"></button>
-              <button class="gel-dot eco" type="button" data-theme="theme-eco" aria-label="エコグリーン"></button>
-              <button class="gel-dot aurora" type="button" data-theme="theme-aurora" aria-label="オーロラ"></button>
+            <div class="hobby-tile">
+              <svg class="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+              </svg>
+              <span class="hobby-name">音楽鑑賞</span>
+            </div>
+
+            <div class="hobby-tile">
+              <svg class="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+              <span class="hobby-name">ガジェット</span>
+            </div>
+
+            <div class="hobby-tile">
+              <svg class="hobby-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="10" r="3"></circle>
+                <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"></path>
+              </svg>
+              <span class="hobby-name">お出かけ</span>
             </div>
           </div>
-        </header>
-
-        <!-- メイン内容 -->
-        <main class="content-pad">
-          <div class="left-stack">
-            <!-- プロフィールカード -->
-            <section class="glass-card" id="profile">
-              <div class="card-head">
-                <span>💧</span>
-                <span>プロフィール / Profile</span>
-              </div>
-              <div class="card-body">
-                <ul class="info-rows">
-                  <li><span class="info-key">名前</span><span>入名忘（いなぼ）</span></li>
-                  <li><span class="info-key">活動内容</span><span>いろいろ制作・ネットでの活動</span></li>
-                  <li><span class="info-key">好きなもの</span><span>ゲーム、音楽、きれいな空と水</span></li>
-                  <li><span class="info-key">ひとこと</span><span>2000年代の透明感あるデザインが好きで作った個人ホームページです！</span></li>
-                </ul>
-              </div>
-            </section>
-
-            <!-- リンクカード -->
-            <section class="glass-card" id="links">
-              <div class="card-head">
-                <span>🌐</span>
-                <span>リンク集 / Links</span>
-              </div>
-              <div class="card-body">
-                <div class="aqua-links">
-                  <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="aqua-btn">X (Twitter)</a>
-                  <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="aqua-btn orange">YouTube</a>
-                  <a href="https://www.nicovideo.jp/" target="_blank" rel="noopener noreferrer" class="aqua-btn glass-silver">ニコニコ動画</a>
-                  <a href="#news" class="aqua-btn green">お知らせを見る</a>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <!-- 右側ガジェット欄 -->
-          <aside class="gadget-stack">
-            <div class="orb-gadget">
-              <div class="interactive-orb" id="aeroOrb" role="button" tabindex="0" aria-label="ひとことオーブ">
-                <span class="orb-kanji">忘</span>
-              </div>
-              <p class="orb-caption">光るオーブをタップするとひとこと変わります</p>
-              <div class="aero-speech" id="aeroSpeech">
-                入名忘のホームページへようこそ！
-              </div>
-            </div>
-
-            <section class="glass-card" id="news">
-              <div class="card-head">
-                <span>✨</span>
-                <span>お知らせ / What's New</span>
-              </div>
-              <div class="card-body">
-                <ul class="news-list">
-                  <li><span class="news-date">2026/12/06</span>サイトデザインを2000年代フルティガーエアロ風に刷新！</li>
-                  <li><span class="news-date">準備中</span>SNSリンクや自己紹介はこれから随時更新します。</li>
-                </ul>
-              </div>
-            </section>
-          </aside>
-        </main>
-
-        <footer class="window-footer">
-          © 入名忘 (inabonohomepage) — Powered by Pure HTML &amp; Aero Glass
-        </footer>
+        </div>
       </div>
+    </section>
+
+    <!-- 02 リンク -->
+    <section class="section" id="links">
+      <div class="section-header">
+        <span class="section-label">02 / LINKS</span>
+      </div>
+
+      <div class="links-list">
+        <!-- ▼ XのURLが決まったら href="#" をあなたのURLに書き換えてください ▼ -->
+        <a href="#" class="link-card" data-pending="true" data-label="X">
+          <div class="link-left">
+            <div class="link-icon-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="link-name">X</div>
+              <div class="link-sub">Coming soon</div>
+            </div>
+          </div>
+          <span class="link-status">•••</span>
+        </a>
+
+        <!-- ▼ InstagramのURLが決まったら href="#" をあなたのURLに書き換えてください ▼ -->
+        <a href="#" class="link-card" data-pending="true" data-label="Instagram">
+          <div class="link-left">
+            <div class="link-icon-wrap">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="link-name">Instagram</div>
+              <div class="link-sub">Coming soon</div>
+            </div>
+          </div>
+          <span class="link-status">•••</span>
+        </a>
+
+        <!-- ▼ ピクトセンスのURLが決まったら href="#" をあなたのURLに書き換えてください ▼ -->
+        <a href="#" class="link-card" data-pending="true" data-label="ピクトセンス">
+          <div class="link-left">
+            <div class="link-icon-wrap">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="link-name">ピクトセンス</div>
+              <div class="link-sub">入名忘Room</div>
+            </div>
+          </div>
+          <span class="link-status">•••</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 入名忘 / Inabo</span>
+      <span class="secret-hint">hint: 左上の「稲」マークを5回連続タップ</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- 隠しミニゲーム モーダル -->
+  <div class="game-overlay" id="gameOverlay" aria-hidden="true">
+    <div class="game-modal">
+      <div class="game-head">
+        <h3 class="game-title">🎨 Secret Mini Game: Ink Catch</h3>
+        <button class="game-close" id="closeGame" type="button" aria-label="閉じる">×</button>
+      </div>
+
+      <div class="game-stats">
+        <span>SCORE: <strong id="scoreVal">0</strong></span>
+        <span>BEST: <strong id="bestVal">0</strong></span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="380" height="320"></canvas>
+        <div class="game-over-screen" id="gameOverScreen">
+          <strong style="font-size:18px;">GAME OVER</strong>
+          <span id="finalScoreText" style="font-size:13px; color:#cbd5e1;">SCORE: 0</span>
+          <button class="game-btn" id="restartBtn" type="button">もう一回あそぶ</button>
+        </div>
+      </div>
+
+      <p class="game-guide">指でなぞる（または矢印キー）でパレットを動かし、絵の具・星をキャッチ！爆弾は避けてね。</p>
     </div>
   </div>
-
-  <!-- 下部 Aero タスクバー -->
-  <nav class="taskbar" aria-label="ナビゲーションバー">
-    <div class="taskbar-left">
-      <button class="start-orb" id="startOrb" type="button" title="トップへ">稲</button>
-      <div class="task-pills">
-        <a href="#top" class="task-pill" id="restoreWin">🏠 ホーム</a>
-        <a href="#profile" class="task-pill">💧 プロフ</a>
-        <a href="#links" class="task-pill">🌐 リンク</a>
-        <a href="#news" class="task-pill">✨ お知らせ</a>
-      </div>
-    </div>
-    <div class="tray-clock" id="trayClock">--:--</div>
-  </nav>
 
   <script>
-    const mainWindow = document.getElementById("mainWindow");
-    const aeroOrb = document.getElementById("aeroOrb");
-    const aeroSpeech = document.getElementById("aeroSpeech");
-    const minBtn = document.getElementById("minBtn");
-    const maxBtn = document.getElementById("maxBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const startOrb = document.getElementById("startOrb");
-    const restoreWin = document.getElementById("restoreWin");
-    const trayClock = document.getElementById("trayClock");
+    // ===== ダークモード切替 =====
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
 
-    const aeroMessages = [
-      "透明感とツヤツヤ感あふれるホームページへようこそ！",
-      "上にある3色の丸ボタンで空と背景色を変えられるよ。",
-      "スマホ1台だけで作ってGoogle検索にも登録済みです！",
-      "ウィンドウ右上の「─」や「□」ボタンも押せます。",
-      "リンク集やプロフィールはこれからどんどん充実させる予定！"
-    ];
-    let msgIdx = 0;
-
-    function nextMessage() {
-      aeroSpeech.textContent = aeroMessages[msgIdx];
-      msgIdx = (msgIdx + 1) % aeroMessages.length;
-      aeroOrb.classList.remove("pulse");
-      setTimeout(function () {
-        aeroOrb.classList.add("pulse");
-      }, 10);
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      themeIcon.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
     }
 
-    aeroOrb.addEventListener("click", nextMessage);
+    const savedTheme = localStorage.getItem("inabo_theme");
+    applyTheme(savedTheme === "dark");
 
-    // テーマカラー切替
-    document.querySelectorAll(".gel-dot").forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        document.body.className = dot.getAttribute("data-theme") || "";
+    themeToggle.addEventListener("click", function () {
+      const nextDark = !document.documentElement.classList.contains("dark");
+      applyTheme(nextDark);
+      localStorage.setItem("inabo_theme", nextDark ? "dark" : "light");
+    });
+
+    // ===== 準備中リンクのトースト表示 =====
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2200);
+    }
+
+    document.querySelectorAll(".link-card").forEach(function (card) {
+      card.addEventListener("click", function (e) {
+        if (card.getAttribute("href") === "#") {
+          e.preventDefault();
+          const name = card.getAttribute("data-label") || "リンク";
+          showToast(name + " のリンクは今後追加予定です！");
+        }
       });
     });
 
-    // ウィンドウ操作
-    minBtn.addEventListener("click", function () {
-      mainWindow.classList.toggle("minimized");
+    // ===== 隠しコマンド（左上の「稲」マークを5回連続タップ / PCで「inabo」入力） =====
+    const secretTrigger = document.getElementById("secretTrigger");
+    const gameOverlay = document.getElementById("gameOverlay");
+    const closeGame = document.getElementById("closeGame");
+    let tapCount = 0;
+    let tapResetTimer;
+    let keyBuffer = "";
+
+    secretTrigger.addEventListener("click", function () {
+      tapCount++;
+      clearTimeout(tapResetTimer);
+      tapResetTimer = setTimeout(function () {
+        tapCount = 0;
+      }, 1800);
+
+      if (tapCount >= 5) {
+        tapCount = 0;
+        openMiniGame();
+      }
     });
 
-    maxBtn.addEventListener("click", function () {
-      mainWindow.classList.remove("minimized");
-      mainWindow.classList.toggle("wide");
+    document.addEventListener("keydown", function (e) {
+      if (gameOverlay.classList.contains("open")) return;
+      if (e.key.length === 1) {
+        keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-5);
+        if (keyBuffer === "inabo") {
+          keyBuffer = "";
+          openMiniGame();
+        }
+      }
     });
 
-    resetBtn.addEventListener("click", function () {
-      mainWindow.classList.remove("minimized", "wide");
-      document.body.className = "";
-      aeroSpeech.textContent = "表示を初期状態にリセットしました！";
-    });
+    // ===== ミニゲーム本体（Ink Catch） =====
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreVal = document.getElementById("scoreVal");
+    const bestVal = document.getElementById("bestVal");
+    const gameOverScreen = document.getElementById("gameOverScreen");
+    const finalScoreText = document.getElementById("finalScoreText");
+    const restartBtn = document.getElementById("restartBtn");
 
-    startOrb.addEventListener("click", function () {
-      mainWindow.classList.remove("minimized");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    let bestScore = Number(localStorage.getItem("inabo_minigame_best") || 0);
+    bestVal.textContent = bestScore;
 
-    restoreWin.addEventListener("click", function () {
-      mainWindow.classList.remove("minimized");
-    });
+    let animId = null;
+    let running = false;
+    let score = 0;
+    let frame = 0;
+    let playerX = canvas.width / 2;
+    const playerW = 72;
+    const playerH = 14;
+    let items = [];
+    let keys = { left: false, right: false };
 
-    // タスクバー時計
-    function updateClock() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      const m = now.getMonth() + 1;
-      const d = now.getDate();
-      trayClock.innerHTML = hh + ":" + mm + "<br>" + m + "/" + d;
+    function resetGame() {
+      score = 0;
+      frame = 0;
+      items = [];
+      playerX = canvas.width / 2;
+      running = true;
+      scoreVal.textContent = "0";
+      gameOverScreen.classList.remove("show");
     }
-    updateClock();
-    setInterval(updateClock, 10000);
+
+    function openMiniGame() {
+      gameOverlay.classList.add("open");
+      gameOverlay.setAttribute("aria-hidden", "false");
+      resetGame();
+      cancelAnimationFrame(animId);
+      loop();
+    }
+
+    function closeMiniGame() {
+      running = false;
+      cancelAnimationFrame(animId);
+      gameOverlay.classList.remove("open");
+      gameOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    closeGame.addEventListener("click", closeMiniGame);
+    restartBtn.addEventListener("click", function () {
+      resetGame();
+      cancelAnimationFrame(animId);
+      loop();
+    });
+
+    function movePlayerToClientX(clientX) {
+      const rect = canvas.getBoundingClientRect();
+      const ratio = canvas.width / rect.width;
+      const x = (clientX - rect.left) * ratio;
+      playerX = Math.max(playerW / 2, Math.min(canvas.width - playerW / 2, x));
+    }
+
+    canvas.addEventListener("mousemove", function (e) {
+      if (running) movePlayerToClientX(e.clientX);
+    });
+
+    canvas.addEventListener("touchstart", function (e) {
+      if (running && e.touches[0]) {
+        e.preventDefault();
+        movePlayerToClientX(e.touches[0].clientX);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener("touchmove", function (e) {
+      if (running && e.touches[0]) {
+        e.preventDefault();
+        movePlayerToClientX(e.touches[0].clientX);
+      }
+    }, { passive: false });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") keys.left = true;
+      if (e.key === "ArrowRight") keys.right = true;
+    });
+
+    document.addEventListener("keyup", function (e) {
+      if (e.key === "ArrowLeft") keys.left = false;
+      if (e.key === "ArrowRight") keys.right = false;
+    });
+
+    function spawnItem() {
+      const r = Math.random();
+      let type = "ink";
+      if (r < 0.24) type = "bomb";
+      else if (r < 0.36) type = "star";
+
+      const colors = ["#38bdf8", "#a78bfa", "#34d399", "#f472b6"];
+      items.push({
+        x: 20 + Math.random() * (canvas.width - 40),
+        y: -16,
+        speed: 2.3 + Math.min(3.5, score * 0.015) + Math.random() * 1.2,
+        type: type,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        r: type === "star" ? 11 : 10
+      });
+    }
+
+    function loop() {
+      if (!running) return;
+      frame++;
+
+      if (keys.left) playerX -= 6;
+      if (keys.right) playerX += 6;
+      playerX = Math.max(playerW / 2, Math.min(canvas.width - playerW / 2, playerX));
+
+      const spawnInterval = Math.max(16, 36 - Math.floor(score / 30));
+      if (frame % spawnInterval === 0) spawnItem();
+
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // 背景グリッド
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.08)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < canvas.width; gx += 32) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, canvas.height);
+        ctx.stroke();
+      }
+
+      // パレット描画
+      const py = canvas.height - 28;
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.roundRect(playerX - playerW / 2, py, playerW, playerH, 7);
+      ctx.fill();
+
+      // アイテム更新・描画
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.speed;
+
+        if (it.type === "bomb") {
+          ctx.fillStyle = "#ef4444";
+          ctx.beginPath();
+          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("×", it.x, it.y + 0.5);
+        } else if (it.type === "star") {
+          ctx.fillStyle = "#facc15";
+          ctx.font = "18px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("★", it.x, it.y);
+        } else {
+          ctx.fillStyle = it.color;
+          ctx.beginPath();
+          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 当たり判定
+        if (
+          it.y + it.r >= py &&
+          it.y - it.r <= py + playerH &&
+          it.x + it.r >= playerX - playerW / 2 &&
+          it.x - it.r <= playerX + playerW / 2
+        ) {
+          if (it.type === "bomb") {
+            running = false;
+            if (score > bestScore) {
+              bestScore = score;
+              localStorage.setItem("inabo_minigame_best", String(bestScore));
+              bestVal.textContent = bestScore;
+            }
+            finalScoreText.textContent = "SCORE: " + score;
+            gameOverScreen.classList.add("show");
+            return;
+          } else {
+            score += it.type === "star" ? 30 : 10;
+            scoreVal.textContent = String(score);
+            items.splice(i, 1);
+            continue;
+          }
+        }
+
+        if (it.y > canvas.height + 24) {
+          items.splice(i, 1);
+        }
+      }
+
+      animId = requestAnimationFrame(loop);
+    }
   </script>
 </body>
 </html>
