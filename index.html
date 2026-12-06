@@ -7,7 +7,7 @@
   <meta name="google-site-verification" content="dackPaRMVnyTjlQRMZJrnrF19jV-6gya2DAyiTnQakw" />
 
   <title>入名忘のホームページ</title>
-  <meta name="description" content="いなぼ（入名忘）の公式ホームページ。ピクトセンス「入名忘Room(雑談お絵かき)」オーナー。お絵かき・音楽鑑賞・ガジェット・お出かけの記録とSNSリンク。">
+  <meta name="description" content="入名忘（いなぼ）の公式ホームページ。ピクトセンス「入名忘Room(雑談お絵かき)」オーナー。お絵かき・音楽鑑賞・ガジェット・お出かけの記録とSNSリンク。">
   <link rel="canonical" href="https://inabonohomepage.github.io/">
 
   <!-- SNSシェア用（OGP） -->
@@ -50,16 +50,16 @@
       --hero-title-color: #487898;
       --mono-btn: #090d16;
       --mono-btn-ink: #ffffff;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.05), 0 0 24px rgba(56, 189, 248, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      --glow-hover: 0 12px 30px rgba(14, 165, 233, 0.16), 0 0 20px rgba(52, 211, 153, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow: 0 10px 24px rgba(15, 23, 42, 0.05), 0 0 18px rgba(56, 189, 248, 0.08);
+      --glow-hover: 0 12px 28px rgba(14, 165, 233, 0.16), 0 0 18px rgba(52, 211, 153, 0.12);
       --font-marker: "Yusei Magic", "Klee One", sans-serif;
       --font-hand: "Klee One", "Yusei Magic", sans-serif;
     }
 
     html.midnight {
       --bg: #070a10;
-      --bg-subtle: rgba(12, 17, 27, 0.86);
-      --card: rgba(14, 20, 32, 0.84);
+      --bg-subtle: rgba(12, 17, 27, 0.88);
+      --card: rgba(14, 20, 32, 0.88);
       --card-tinted: #141c2b;
       --border: rgba(226, 232, 240, 0.11);
       --border-hover: rgba(56, 189, 248, 0.55);
@@ -72,8 +72,8 @@
       --hero-title-color: #8bbcd9;
       --mono-btn: #f8fafc;
       --mono-btn-ink: #070a10;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.48), 0 0 26px rgba(56, 189, 248, 0.11), inset 0 1px 0 rgba(186, 230, 253, 0.14);
-      --glow-hover: 0 14px 34px rgba(0, 0, 0, 0.52), 0 0 24px rgba(56, 189, 248, 0.24), 0 0 18px rgba(45, 212, 191, 0.14), inset 0 1px 0 rgba(186, 230, 253, 0.22);
+      --shadow: 0 12px 28px rgba(0, 0, 0, 0.44), 0 0 20px rgba(56, 189, 248, 0.10);
+      --glow-hover: 0 14px 30px rgba(0, 0, 0, 0.50), 0 0 22px rgba(56, 189, 248, 0.22);
     }
 
     * {
@@ -119,37 +119,23 @@
         radial-gradient(620px 420px at 78% 82%, rgba(148, 163, 184, 0.08), transparent 74%);
     }
 
-    /* 常時なめらかに波打つ曲線シルクベール（ロゴ上部はマスクでフェードアウト） */
+    /* 常時なめらかに波打つ軽量Canvas曲線シルクベール（上部フェードアウト内蔵） */
     .geometric-veil-stage {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       overflow: hidden;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 30%, rgba(0, 0, 0, 0.24) 47%, rgba(0, 0, 0, 0.88) 66%, #000 80%);
-      mask-image: linear-gradient(to bottom, transparent 0%, transparent 30%, rgba(0, 0, 0, 0.24) 47%, rgba(0, 0, 0, 0.88) 66%, #000 80%);
+      contain: strict;
     }
 
-    .veil-layer {
-      position: absolute;
-      inset: -16% -14%;
-      width: 128%;
-      height: 132%;
-      will-change: transform;
-      transform-origin: 50% 50%;
-    }
-
-    .veil-layer svg {
+    .veil-canvas {
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    html.midnight .geometric-veil-stage {
-      opacity: 0.64;
-    }
-
-    /* 左上の控えめな配色切替ボタン（ロゴに被らない位置＆薄めのトーン） */
+    /* 左上の控えめな配色切替ボタン（軽量透過） */
     .mode-btn {
       position: absolute;
       top: 12px;
@@ -159,9 +145,7 @@
       height: 38px;
       border-radius: 10px;
       border: 1px solid rgba(15, 23, 42, 0.06);
-      background: rgba(255, 255, 255, 0.42);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.78);
       color: rgba(100, 116, 139, 0.68);
       display: flex;
       align-items: center;
@@ -397,6 +381,7 @@
       border-radius: 16px;
       padding: 22px 24px;
       box-shadow: var(--shadow);
+      contain: layout style;
       transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
@@ -423,16 +408,12 @@
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
       transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.2s ease;
     }
 
     html.midnight .avatar-circle {
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(186, 230, 253, 0.18);
-    }
-
-    .avatar-circle svg {
-      filter: drop-shadow(0 0 6px rgba(14, 165, 233, 0.36));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.24);
     }
 
     .avatar-circle:hover {
@@ -485,6 +466,7 @@
       border-radius: 16px;
       padding: 22px 24px;
       box-shadow: var(--shadow);
+      contain: layout style;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -575,6 +557,7 @@
       border-radius: 16px;
       padding: 18px 16px;
       box-shadow: var(--shadow);
+      contain: layout style;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -594,10 +577,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .hobby-illu svg {
-      filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.24));
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.14);
     }
 
     .tint-ice { background: rgba(14, 165, 233, 0.12); color: var(--accent-deep); }
@@ -648,6 +628,7 @@
       text-decoration: none;
       color: var(--ink);
       box-shadow: var(--shadow);
+      contain: layout style;
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
     }
 
@@ -672,10 +653,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-    }
-
-    .link-icon svg {
-      filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.22));
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.14);
     }
 
     .accent-ice .link-icon { background: rgba(14, 165, 233, 0.12); color: var(--accent-deep); }
@@ -915,15 +893,15 @@
       position: absolute;
       border-radius: 999px;
       pointer-events: none;
-      backdrop-filter: blur(14px) saturate(1.38);
-      -webkit-backdrop-filter: blur(14px) saturate(1.38);
-      background: rgba(255, 255, 255, 0.70);
-      box-shadow: 0 8px 24px rgba(9, 13, 22, 0.14);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 22px rgba(9, 13, 22, 0.13);
     }
 
     html.midnight .glass-dock-frost {
-      background: rgba(17, 24, 39, 0.68);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44);
+      background: rgba(17, 24, 39, 0.70);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
     }
 
     .glass-dock-svg {
@@ -996,89 +974,7 @@
 <body>
   <div class="cool-atmosphere" aria-hidden="true"></div>
   <div class="geometric-veil-stage" id="veilStage" aria-hidden="true">
-    <!-- レイヤー1: 淡い水色のくっきりとした曲線シルクウェーブ -->
-    <div class="veil-layer" data-veil="0">
-      <svg viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="veilIceGrad" x1="0.35" y1="0" x2="0.45" y2="1">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
-            <stop offset="46%" stop-color="#7dd3fc" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.02"/>
-          </linearGradient>
-        </defs>
-        <path d="M-260,390 C120,255 430,445 820,295 C1160,165 1440,295 1740,185 C1760,300 1750,410 1730,490 C1400,560 1130,420 790,545 C420,675 110,515 -260,620 C-280,530 -280,450 -260,390 Z" fill="url(#veilIceGrad)"/>
-      </svg>
-    </div>
-
-    <!-- レイヤー2: 淡いグレー・パールの曲線ウェーブ -->
-    <div class="veil-layer" data-veil="1">
-      <svg viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="veilSlateGrad" x1="0.4" y1="0" x2="0.5" y2="1">
-            <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.30"/>
-            <stop offset="48%" stop-color="#cbd5e1" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#e2e8f0" stop-opacity="0.02"/>
-          </linearGradient>
-        </defs>
-        <path d="M-280,470 C90,585 380,365 760,475 C1120,580 1410,360 1740,465 C1760,570 1750,680 1720,760 C1380,680 1090,820 720,715 C360,610 70,790 -280,695 C-295,610 -295,530 -280,470 Z" fill="url(#veilSlateGrad)"/>
-      </svg>
-    </div>
-
-    <!-- レイヤー3: 淡いエメラルドグリーンの大らかな曲線ウェーブ -->
-    <div class="veil-layer" data-veil="2">
-      <svg viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="veilEmeraldGrad" x1="0.35" y1="0" x2="0.45" y2="1">
-            <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
-            <stop offset="48%" stop-color="#6ee7b7" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#a7f3d0" stop-opacity="0.01"/>
-          </linearGradient>
-        </defs>
-        <path d="M-260,640 C110,505 450,705 830,555 C1180,415 1440,595 1740,485 C1760,620 1750,760 1720,860 C1390,775 1110,910 740,810 C380,712 80,880 -260,795 C-280,740 -280,685 -260,640 Z" fill="url(#veilEmeraldGrad)"/>
-      </svg>
-    </div>
-
-    <!-- レイヤー4: ミント＆エメラルドの繊細な中層曲線リボン -->
-    <div class="veil-layer" data-veil="3">
-      <svg viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="veilMintGrad" x1="0.4" y1="0" x2="0.5" y2="1">
-            <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.24"/>
-            <stop offset="50%" stop-color="#5eead4" stop-opacity="0.12"/>
-            <stop offset="100%" stop-color="#99f6e4" stop-opacity="0.01"/>
-          </linearGradient>
-        </defs>
-        <path d="M-240,565 C140,450 490,610 860,510 C1210,415 1470,555 1740,460 C1755,550 1745,650 1725,720 C1420,665 1140,740 780,665 C420,590 110,720 -240,655 C-255,620 -255,590 -240,565 Z" fill="url(#veilMintGrad)"/>
-      </svg>
-    </div>
-
-    <!-- レイヤー5: 下部にかけて深くうねるアクア曲線ウェーブ -->
-    <div class="veil-layer" data-veil="4">
-      <svg viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="veilAquaGrad" x1="0.4" y1="0" x2="0.5" y2="1">
-            <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.28"/>
-            <stop offset="52%" stop-color="#7dd3fc" stop-opacity="0.14"/>
-            <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.01"/>
-          </linearGradient>
-        </defs>
-        <path d="M-260,765 C100,865 440,655 810,760 C1160,860 1430,680 1740,775 C1760,920 1750,1080 1720,1180 C1360,1120 1020,1160 680,1120 C340,1080 40,1150 -260,1100 C-285,990 -280,860 -260,765 Z" fill="url(#veilAquaGrad)"/>
-      </svg>
-    </div>
-
-    <!-- レイヤー6: 下層を締めるスレート・ミストの曲線リボン -->
-    <div class="veil-layer" data-veil="5">
-      <svg viewBox="0 0 1440 960" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <linearGradient id="veilMistGrad" x1="0.35" y1="0" x2="0.45" y2="1">
-            <stop offset="0%" stop-color="#64748b" stop-opacity="0.24"/>
-            <stop offset="52%" stop-color="#94a3b8" stop-opacity="0.11"/>
-            <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.01"/>
-          </linearGradient>
-        </defs>
-        <path d="M-260,845 C130,745 470,915 860,815 C1210,725 1470,860 1740,785 C1760,895 1750,1010 1720,1095 C1370,1030 1050,1115 690,1030 C330,945 50,1085 -260,1015 C-280,955 -280,895 -260,845 Z" fill="url(#veilMistGrad)"/>
-      </svg>
-    </div>
+    <canvas id="veilCanvas" class="veil-canvas" aria-hidden="true"></canvas>
   </div>
 
   <main class="page" id="topSection">
@@ -1146,15 +1042,15 @@
               </svg>
             </button>
             <div>
-              <h3 class="profile-name">いなぼ（入名忘）</h3>
-              <p class="profile-role">いなぼ · 学生 · ピクトセンスオーナー「入名忘Room(雑談お絵かき)」</p>
+              <h3 class="profile-name">入名忘（いなぼ）</h3>
+              <p class="profile-role">入名忘(いなぼ) · 学生 · ピクトセンスオーナー「入名忘Room(雑談お絵かき)」</p>
             </div>
           </div>
 
           <ul class="detail-list">
             <li>
               <span class="detail-label">ハンドル名</span>
-              <span>いなぼ / 入名忘</span>
+              <span>入名忘 / いなぼ</span>
             </li>
             <li>
               <span class="detail-label">属性</span>
@@ -1176,17 +1072,17 @@
             <p class="hero-kicker" style="margin-bottom: 6px;">Pictsense Room</p>
             <h3 class="room-title">入名忘Room(雑談お絵かき)</h3>
             <p class="room-desc">
-              ピクトセンスで私がオーナーをしているお部屋です。らくがきを楽しみながら、雑談したり好きなものの話をしたりする居心地のいい場所を目指しています。
+              ピクトセンスで入名忘がオーナーをしている部屋です。お絵かきを楽しみながら、雑談したり好きなものの話をしたりする部屋です。ゲームはしません!
             </p>
             <p class="room-meta-line">お絵かき · 雑談歓迎 · 見学OK · まったり</p>
           </div>
 
           <div class="prompt-row">
             <div>
-              <span class="prompt-label">今日のお絵かきお題ミニガチャ</span>
-              <span class="prompt-text" id="drawingPrompt">アイスブルーのサイバー街</span>
+              <span class="prompt-label">今日の運勢おみくじ</span>
+              <span class="prompt-text" id="drawingPrompt">大吉 ― 今日はいいことありそう！</span>
             </div>
-            <button class="prompt-btn" id="promptBtn" type="button">お題を引く</button>
+            <button class="prompt-btn" id="promptBtn" type="button">おみくじを引く</button>
           </div>
         </article>
       </div>
@@ -1571,39 +1467,39 @@
       });
     }
 
-    // 軽量リアリティ背景キャプチャ用キャッシュ（起動時に1度だけDOM参照とSVGベールPath2Dを構築）
-    const VEIL_PROXY_SPECS = [
-      { y1: 185, y2: 675, stops: [[0, "#38bdf8", 0.34], [0.46, "#7dd3fc", 0.18], [1, "#bae6fd", 0.02]] },
-      { y1: 360, y2: 820, stops: [[0, "#94a3b8", 0.30], [0.48, "#cbd5e1", 0.16], [1, "#e2e8f0", 0.02]] },
-      { y1: 415, y2: 910, stops: [[0, "#10b981", 0.28], [0.48, "#6ee7b7", 0.14], [1, "#a7f3d0", 0.01]] },
-      { y1: 415, y2: 740, stops: [[0, "#14b8a6", 0.24], [0.50, "#5eead4", 0.12], [1, "#99f6e4", 0.01]] },
-      { y1: 655, y2: 1180, stops: [[0, "#0ea5e9", 0.28], [0.52, "#7dd3fc", 0.14], [1, "#bae6fd", 0.01]] },
-      { y1: 725, y2: 1115, stops: [[0, "#64748b", 0.24], [0.52, "#94a3b8", 0.11], [1, "#cbd5e1", 0.01]] }
-    ];
-    let veilProxyPaths = null;
+    // 軽量リアリティ背景キャプチャ用キャッシュ（起動時に1度だけDOM参照、フォント＆色はテーマ切替時のみ更新）
     let proxyBoxNodes = null;
     let proxyTextNodes = null;
+    let cachedTextTheme = "";
 
-    function ensureBackdropCache() {
-      if (!veilProxyPaths && typeof Path2D !== "undefined") {
-        veilProxyPaths = Array.from(document.querySelectorAll("#veilStage .veil-layer path")).map(function (p) {
-          return new Path2D(p.getAttribute("d") || "");
-        });
-      }
+    function ensureBackdropCache(isDark) {
       if (!proxyBoxNodes) {
         proxyBoxNodes = Array.from(document.querySelectorAll(
-          ".page .cool-card, .page .room-card, .page .notes-box, .page .hobby-card, .page .link-row, .page .gacha-box, .page .prompt-btn, .page .avatar-circle, .page .hobby-illu, .page .link-icon"
+          ".page .cool-card, .page .room-card, .page .hobby-card, .page .link-row, .page .prompt-btn, .page .avatar-circle, .page .hobby-illu, .page .link-icon"
         )).map(function (el) {
           const cl = el.classList;
           let kind = "card";
-          if (cl.contains("gacha-box")) kind = "sub";
-          else if (cl.contains("prompt-btn")) kind = "btn";
+          if (cl.contains("prompt-btn")) kind = "btn";
           else if (cl.contains("avatar-circle") || cl.contains("hobby-illu") || cl.contains("link-icon")) kind = "badge";
           return { el: el, kind: kind };
         });
         proxyTextNodes = Array.from(document.querySelectorAll(
-          ".page .sec-title, .page .sec-sub, .page .profile-name, .page .profile-sub, .page .kv-k, .page .kv-v, .page .room-kicker, .page .room-title, .page .room-desc, .page .gacha-label, .page #gachaTheme, .page .prompt-btn, .page .hobby-title, .page .hobby-desc, .page .link-title, .page .link-sub, .page .notes-title, .page .notes-list li, .page .footer-note"
-        ));
+          ".page .sec-title, .page .sec-en, .page .profile-name, .page .profile-role, .page .detail-label, .page .detail-list span, .page .room-title, .page .room-desc, .page .prompt-label, .page #drawingPrompt, .page .prompt-btn, .page .hobby-title, .page .hobby-note, .page .link-title, .page .link-sub, .page .footer-note"
+        )).map(function (el) {
+          return { el: el, font: "600 13px sans-serif", color: "#0f172a" };
+        });
+      }
+      const themeKey = isDark ? "dark" : "light";
+      if (cachedTextTheme !== themeKey) {
+        cachedTextTheme = themeKey;
+        for (let i = 0; i < proxyTextNodes.length; i++) {
+          const item = proxyTextNodes[i];
+          const cs = getComputedStyle(item.el);
+          const fSize = parseFloat(cs.fontSize) || 13;
+          item.fSize = fSize;
+          item.font = (cs.fontWeight || "600") + " " + fSize + "px " + (cs.fontFamily || "sans-serif");
+          item.color = cs.color || (isDark ? "#f8fafc" : "#0f172a");
+        }
       }
     }
 
@@ -1696,38 +1592,23 @@
       const dockRect = dockWrap.getBoundingClientRect();
       const vw = window.innerWidth || W;
       const vh = window.innerHeight || H;
-      ensureBackdropCache();
+      ensureBackdropCache(isDark);
 
-      // 1. 実背景のシルクウェーブをビューポート座標そのままに軽量描画
-      if (veilProxyPaths && veilProxyPaths.length) {
-        const layerW = vw * 1.28;
-        const layerH = vh * 1.32;
-        const sliceScale = Math.max(layerW / 1440, layerH / 960);
-        const states = window.__veilLayersState || [];
-        bgX.save();
-        bgX.translate(-dockRect.left, -dockRect.top);
-        const baseAlpha = isDark ? 0.64 : 1.0;
-        for (let i = 0; i < veilProxyPaths.length; i++) {
-          const st = states[i] || { tx: 0, ty: 0, rot: 0, sx: 1, sy: 1 };
-          const spec = VEIL_PROXY_SPECS[i];
-          bgX.save();
-          bgX.translate(vw * 0.5 + st.tx, vh * 0.5 + st.ty);
-          bgX.rotate((st.rot * Math.PI) / 180);
-          bgX.scale(st.sx * sliceScale, st.sy * sliceScale);
-          bgX.translate(-720, -480);
-          const lg = bgX.createLinearGradient(504, spec.y1, 648, spec.y2);
-          for (let s = 0; s < spec.stops.length; s++) {
-            const c = spec.stops[s];
-            lg.addColorStop(c[0], hexToRgba(c[1], c[2] * baseAlpha));
-          }
-          bgX.fillStyle = lg;
-          bgX.fill(veilProxyPaths[i]);
-          bgX.restore();
+      // 1. 実背景のシルクウェーブCanvasを1回のdrawImageでそのまま切り抜き転写（超軽量）
+      const vCanvas = window.__veilCanvasEl;
+      if (vCanvas && vCanvas.width > 0 && vCanvas.height > 0) {
+        const sxRatio = vCanvas.width / vw;
+        const syRatio = vCanvas.height / vh;
+        const srcX = Math.max(0, dockRect.left * sxRatio);
+        const srcY = Math.max(0, dockRect.top * syRatio);
+        const srcW = Math.min(vCanvas.width - srcX, W * sxRatio);
+        const srcH = Math.min(vCanvas.height - srcY, H * syRatio);
+        if (srcW > 1 && srcH > 1) {
+          bgX.drawImage(vCanvas, srcX, srcY, srcW, srcH, 0, 0, W, H);
         }
-        bgX.restore();
       }
 
-      // 2. ドック背面に重なるカード・見出し・ボタン・文字だけを軽量プロキシ描画
+      // 2. ドック背面に重なるカード・見出し・ボタン・文字だけを軽量プロキシ描画（getComputedStyleゼロ）
       if (proxyBoxNodes) {
         const topCut = dockRect.top - 16;
         const botCut = dockRect.bottom + 16;
@@ -1742,18 +1623,12 @@
           }
           const x = r.left - dockRect.left;
           const y = r.top - dockRect.top;
-          drawRoundRectPath(bgX, x, y, r.width, r.height, item.kind === "card" ? 18 : 11);
+          drawRoundRectPath(bgX, x, y, r.width, r.height, item.kind === "card" ? 16 : 11);
           if (item.kind === "card") {
-            bgX.fillStyle = isDark ? "rgba(14, 20, 32, 0.88)" : "rgba(255, 255, 255, 0.90)";
+            bgX.fillStyle = isDark ? "rgba(14, 20, 32, 0.90)" : "rgba(255, 255, 255, 0.92)";
             bgX.fill();
             bgX.lineWidth = 1;
             bgX.strokeStyle = isDark ? "rgba(226, 232, 240, 0.14)" : "rgba(15, 23, 42, 0.08)";
-            bgX.stroke();
-          } else if (item.kind === "sub") {
-            bgX.fillStyle = isDark ? "rgba(20, 28, 43, 0.92)" : "#f3f9fd";
-            bgX.fill();
-            bgX.lineWidth = 1;
-            bgX.strokeStyle = isDark ? "rgba(56, 189, 248, 0.22)" : "#bae6fd";
             bgX.stroke();
           } else if (item.kind === "btn") {
             bgX.fillStyle = isDark ? "rgba(30, 41, 59, 0.9)" : "#ffffff";
@@ -1769,30 +1644,28 @@
 
         bgX.textBaseline = "top";
         for (let i = 0; i < proxyTextNodes.length; i++) {
-          const el = proxyTextNodes[i];
-          const r = el.getBoundingClientRect();
+          const item = proxyTextNodes[i];
+          const r = item.el.getBoundingClientRect();
           if (r.width <= 0 || r.height <= 0 || r.bottom < topCut || r.top > botCut || r.right < leftCut || r.left > rightCut) {
             continue;
           }
-          const txt = (el.textContent || "").trim();
+          const txt = (item.el.textContent || "").trim();
           if (!txt) continue;
-          const cs = getComputedStyle(el);
-          const fSize = parseFloat(cs.fontSize) || 13;
-          bgX.font = (cs.fontWeight || "600") + " " + fSize + "px " + (cs.fontFamily || "sans-serif");
-          bgX.fillStyle = cs.color || (isDark ? "#f8fafc" : "#0f172a");
+          bgX.font = item.font;
+          bgX.fillStyle = item.color;
           const x = r.left - dockRect.left;
           const y = r.top - dockRect.top + 1;
-          const maxChars = Math.max(8, Math.floor(r.width / Math.max(fSize * 0.85, 7)));
+          const maxChars = Math.max(8, Math.floor(r.width / Math.max((item.fSize || 13) * 0.85, 7)));
           const line = txt.length > maxChars ? txt.slice(0, maxChars) : txt;
           bgX.fillText(line, x, y, r.width);
         }
       }
 
-      // 3. その上に半透明フロストピル本体を重ね（上下のレンズ張り出し部分は100%実背景のみ）、透過屈折を成立させる
+      // 3. その上に半透明フロストピル本体を重ね（上下のレンズ張り出し部分は100%実背景のみ）
       bgX.save();
-      bgX.shadowColor = isDark ? "rgba(0,0,0,0.42)" : "rgba(9,13,22,0.14)";
-      bgX.shadowBlur = 18;
-      bgX.shadowOffsetY = 7;
+      bgX.shadowColor = isDark ? "rgba(0,0,0,0.40)" : "rgba(9,13,22,0.13)";
+      bgX.shadowBlur = 16;
+      bgX.shadowOffsetY = 6;
       bgX.fillStyle = theme.pillGlass;
       drawPillPath(bgX, L.bx, L.by, L.bw, BH);
       bgX.fill();
@@ -1801,12 +1674,6 @@
       bgX.strokeStyle = theme.pillStroke;
       bgX.stroke();
       bgX.restore();
-    }
-
-    function hexToRgba(hex, alpha) {
-      const h = hex.replace("#", "");
-      const n = parseInt(h, 16);
-      return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + alpha.toFixed(3) + ")";
     }
 
     function drawGlyphTex() {
@@ -1862,8 +1729,27 @@
 
     let sel = 0, lx = 0, vx = 0, lag = 0, gA = 0, gv = 0;
     const selW = [1, 0, 0, 0];
+    const lastTabCss = ["", "", "", ""];
     let held = false, animating = false, drag = null, last = performance.now(), inited = false;
     let scrollLockUntil = 0;
+    let glassRafId = 0;
+    let navTargetTops = [0, 0, 0, 0];
+    let scrollSpyPending = false;
+
+    function updateNavTops() {
+      navTargetTops[0] = 0;
+      for (let i = 1; i < NAV_TARGETS.length; i++) {
+        const el = document.getElementById(NAV_TARGETS[i]);
+        navTargetTops[i] = el ? el.offsetTop : 0;
+      }
+    }
+
+    function wakeGlass() {
+      if (!glassRafId) {
+        last = performance.now();
+        glassRafId = requestAnimationFrame(glassFrame);
+      }
+    }
 
     function springStep(x, v, t, dt) {
       const y = x - t, b = v + SPRING_K * y, e = Math.exp(-SPRING_K * dt);
@@ -1888,6 +1774,7 @@
       updateTabAria();
       animating = true;
       scrollLockUntil = performance.now() + 900;
+      wakeGlass();
       if (idx === 0) {
         window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
       } else {
@@ -1901,6 +1788,7 @@
     function resizeGlass() {
       layoutGlass();
       drawVectorScene();
+      updateNavTops();
       if (gl) {
         cvsGl.width = Math.round(L.W * DPR);
         cvsGl.height = Math.round(L.H * DPR);
@@ -1915,6 +1803,7 @@
         inited = true;
         lx = cellX(sel);
       }
+      wakeGlass();
     }
 
     function toLocalCoords(e) {
@@ -1927,6 +1816,8 @@
       if (drag || pt.x < L.bx - 4 || pt.x > L.bx + L.bw + 4 || pt.y < L.by - 12 || pt.y > L.by + BH + 12) return;
       drag = { id: e.pointerId, x0: pt.x, base: lx, raw: 0, moved: false };
       held = true;
+      lastBgSync = 0;
+      wakeGlass();
       try { stage.setPointerCapture(e.pointerId); } catch (err) {}
     });
 
@@ -1940,6 +1831,7 @@
         drag.x0 = pt.x;
       }
       drag.raw = pt.x - drag.x0;
+      wakeGlass();
     });
 
     function endGlassDrag(e) {
@@ -1956,23 +1848,32 @@
     stage.addEventListener("pointerup", endGlassDrag);
     stage.addEventListener("pointercancel", endGlassDrag);
 
-    // スクロール位置に合わせてアクティブタブを追従
-    window.addEventListener("scroll", function () {
+    // スクロール位置に合わせてアクティブタブを追従（キャッシュ済みoffsetTop＆RAF間引きで高速スクロール時も軽量）
+    function runScrollSpy() {
+      scrollSpyPending = false;
       if (held || drag || performance.now() < scrollLockUntil) return;
-      const y = window.scrollY + window.innerHeight * 0.35;
+      const y = (window.scrollY || 0) + window.innerHeight * 0.35;
       let active = 0;
-      for (let i = 1; i < NAV_TARGETS.length; i++) {
-        const el = document.getElementById(NAV_TARGETS[i]);
-        if (el && el.offsetTop <= y) active = i;
+      for (let i = 1; i < navTargetTops.length; i++) {
+        if (navTargetTops[i] > 0 && navTargetTops[i] <= y) active = i;
       }
       if (active !== sel) {
         sel = active;
         updateTabAria();
         animating = true;
+        wakeGlass();
+      }
+    }
+
+    window.addEventListener("scroll", function () {
+      if (!scrollSpyPending) {
+        scrollSpyPending = true;
+        requestAnimationFrame(runScrollSpy);
       }
     }, { passive: true });
 
     function glassFrame(now) {
+      glassRafId = 0;
       const dt = Math.min((now - last) / 1000, 1 / 30);
       last = now;
       const dragging = !!(drag && drag.moved);
@@ -2023,8 +1924,11 @@
 
       const theme = getGlassTheme();
       let flatR = 0, flatG = 0, flatB = 0, flatSum = 0;
+      let maxSelDelta = 0;
       for (let i = 0; i < 4; i++) {
-        selW[i] += ((!dragging && i === sel ? 1 : 0) - selW[i]) * (1 - Math.exp(-16 * dt));
+        const targetW = !dragging && i === sel ? 1 : 0;
+        selW[i] += (targetW - selW[i]) * (1 - Math.exp(-16 * dt));
+        maxSelDelta = Math.max(maxSelDelta, Math.abs(targetW - selW[i]));
         const tabCol = theme.tabs[i];
         const flatCol = theme.flats[i];
         flatR += flatCol[0] * selW[i];
@@ -2035,8 +1939,11 @@
         const cov = g * (1 - smoothstep(L.cw * 0.35, L.cw * 0.9, Math.abs(lx - cellX(i))));
         const t = mixColor(mixColor(idleCol, tabCol, selW[i]), tabCol, cov);
         const css = "rgb(" + Math.round(t[0] * 255) + "," + Math.round(t[1] * 255) + "," + Math.round(t[2] * 255) + ")";
-        iconEls[i].setAttribute("stroke", css);
-        labelEls[i].setAttribute("fill", css);
+        if (lastTabCss[i] !== css) {
+          lastTabCss[i] = css;
+          iconEls[i].setAttribute("stroke", css);
+          labelEls[i].setAttribute("fill", css);
+        }
         if (gl && uT[i]) gl.uniform3f(uT[i], t[0], t[1], t[2]);
       }
       if (flatSum > 0.001) {
@@ -2053,7 +1960,7 @@
 
       if (gl) {
         if (g > 0.002) {
-          if (now - lastBgSync >= 24) {
+          if (now - lastBgSync >= 32) {
             lastBgSync = now;
             uploadBgTex();
           }
@@ -2067,15 +1974,21 @@
         }
       }
 
-      requestAnimationFrame(glassFrame);
+      const settled = !held && !dragging && !animating && g < 0.001 && Math.abs(lx - cellX(sel)) < 0.2 && Math.abs(vx) < 0.6 && Math.abs(lag) < 0.2 && maxSelDelta < 0.005;
+      if (!settled) {
+        glassRafId = requestAnimationFrame(glassFrame);
+      }
     }
 
     window.addEventListener("resize", resizeGlass);
     resizeGlass();
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { syncTextures(); });
+      document.fonts.ready.then(function () {
+        updateNavTops();
+        syncTextures();
+      });
     }
-    requestAnimationFrame(glassFrame);
+    wakeGlass();
 
     // ===== 白・水色 / 黒・水色 モード切替 =====
     const modeToggle = document.getElementById("modeToggle");
@@ -2086,8 +1999,12 @@
       modeIcon.innerHTML = isMidnight
         ? '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>'
         : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      if (typeof window.__redrawVeilNow === "function") {
+        window.__redrawVeilNow();
+      }
       drawVectorScene();
       syncTextures();
+      wakeGlass();
       if (typeof renderLogoKeyFrame === "function") {
         renderLogoKeyFrame();
       }
@@ -2981,24 +2898,30 @@
       logoTapZone.addEventListener("click", startLogoAnimation);
     }
 
-    // ===== お絵かきお題ガチャ =====
-    const prompts = [
-      "アイスブルーのサイバー街",
-      "モノクロのヘッドホンと月夜",
-      "雨上がりのアスファルトとネオン",
-      "白い部屋に差し込む青い光",
-      "深夜のデスクとガジェット",
-      "氷の結晶と星屑のペン",
-      "都会の夜景を見下ろすねこ",
-      "透明なグラスのブルーソーダ"
+    // ===== 今日の運勢おみくじ（10種類） =====
+    const fortunes = [
+      "大吉 ― 今日は何をしてもうまくいく予感！",
+      "イナ吉 ― 入名忘パワーで今日は絶好調！",
+      "中吉 ― ちょうどよく穏やかでいい一日",
+      "小吉 ― ささやかな良いことが見つかりそう",
+      "吉 ― マイペースに進めばバッチリ",
+      "末吉 ― のんびり過ごすほど運気アップ",
+      "水色吉 ― 気分すっきり爽やかな一日",
+      "お絵かき吉 ― ひらめきがどんどん湧いてくる！",
+      "お出かけ吉 ― ちょっと外に出るとラッキーかも",
+      "凶 ― 逆にレア！ここから上がるだけ"
     ];
-    let promptIdx = 0;
+    let fortuneIdx = 0;
     const drawingPrompt = document.getElementById("drawingPrompt");
     const promptBtn = document.getElementById("promptBtn");
 
     promptBtn.addEventListener("click", function () {
-      promptIdx = (promptIdx + 1) % prompts.length;
-      drawingPrompt.textContent = prompts[promptIdx];
+      let nextIdx = Math.floor(Math.random() * fortunes.length);
+      if (nextIdx === fortuneIdx) {
+        nextIdx = (nextIdx + 1 + Math.floor(Math.random() * (fortunes.length - 1))) % fortunes.length;
+      }
+      fortuneIdx = nextIdx;
+      drawingPrompt.textContent = fortunes[fortuneIdx];
     });
 
     // ===== 準備中リンククリック時の案内トースト =====
@@ -4406,20 +4329,100 @@
       }
     })();
 
-    // ===== 常時なめらかに波打つ曲線シルクベール物理（スクロール停止・引き返しでもカクつかない連続波動） =====
+    // ===== 常時なめらかに波打つ軽量Canvas2D曲線シルクベール（0.55x解像度・マスク内蔵・キャッシュ勾配） =====
     (function initGeometricVeils() {
-      const layers = Array.from(document.querySelectorAll(".veil-layer"));
-      if (!layers.length) return;
+      const veilCanvas = document.getElementById("veilCanvas");
+      if (!veilCanvas) return;
+      const vCtx = veilCanvas.getContext("2d");
+      if (!vCtx || typeof Path2D === "undefined") return;
+      window.__veilCanvasEl = veilCanvas;
 
       const reduceMotionQuery = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const configs = [
-        { py: -0.024, freq: 0.56, ax: 32, ay: 20, aRot: 1.5, rotBase: -0.8, p1: 0.0, p2: 1.1 },
-        { py: -0.036, freq: 0.44, ax: 28, ay: 24, aRot: 1.7, rotBase: 0.9, p1: 1.4, p2: 2.6 },
-        { py: -0.018, freq: 0.38, ax: 24, ay: 18, aRot: 1.2, rotBase: -0.4, p1: 2.7, p2: 0.4 },
-        { py: -0.042, freq: 0.61, ax: 34, ay: 22, aRot: 1.6, rotBase: 0.6, p1: 3.9, p2: 5.1 },
-        { py: -0.030, freq: 0.49, ax: 26, ay: 20, aRot: 1.4, rotBase: -0.9, p1: 5.0, p2: 3.3 },
-        { py: -0.022, freq: 0.34, ax: 22, ay: 15, aRot: 1.0, rotBase: 0.3, p1: 0.8, p2: 4.2 }
+      const specs = [
+        {
+          d: "M-260,390 C120,255 430,445 820,295 C1160,165 1440,295 1740,185 C1760,300 1750,410 1730,490 C1400,560 1130,420 790,545 C420,675 110,515 -260,620 C-280,530 -280,450 -260,390 Z",
+          y1: 185, y2: 675,
+          stops: [[0, "#38bdf8", 0.34], [0.46, "#7dd3fc", 0.18], [1, "#bae6fd", 0.02]],
+          py: -0.024, freq: 0.56, ax: 32, ay: 20, aRot: 1.5, rotBase: -0.8, p1: 0.0, p2: 1.1
+        },
+        {
+          d: "M-280,470 C90,585 380,365 760,475 C1120,580 1410,360 1740,465 C1760,570 1750,680 1720,760 C1380,680 1090,820 720,715 C360,610 70,790 -280,695 C-295,610 -295,530 -280,470 Z",
+          y1: 360, y2: 820,
+          stops: [[0, "#94a3b8", 0.30], [0.48, "#cbd5e1", 0.16], [1, "#e2e8f0", 0.02]],
+          py: -0.036, freq: 0.44, ax: 28, ay: 24, aRot: 1.7, rotBase: 0.9, p1: 1.4, p2: 2.6
+        },
+        {
+          d: "M-260,640 C110,505 450,705 830,555 C1180,415 1440,595 1740,485 C1760,620 1750,760 1720,860 C1390,775 1110,910 740,810 C380,712 80,880 -260,795 C-280,740 -280,685 -260,640 Z",
+          y1: 415, y2: 910,
+          stops: [[0, "#10b981", 0.28], [0.48, "#6ee7b7", 0.14], [1, "#a7f3d0", 0.01]],
+          py: -0.018, freq: 0.38, ax: 24, ay: 18, aRot: 1.2, rotBase: -0.4, p1: 2.7, p2: 0.4
+        },
+        {
+          d: "M-240,565 C140,450 490,610 860,510 C1210,415 1470,555 1740,460 C1755,550 1745,650 1725,720 C1420,665 1140,740 780,665 C420,590 110,720 -240,655 C-255,620 -255,590 -240,565 Z",
+          y1: 415, y2: 740,
+          stops: [[0, "#14b8a6", 0.24], [0.50, "#5eead4", 0.12], [1, "#99f6e4", 0.01]],
+          py: -0.042, freq: 0.61, ax: 34, ay: 22, aRot: 1.6, rotBase: 0.6, p1: 3.9, p2: 5.1
+        },
+        {
+          d: "M-260,765 C100,865 440,655 810,760 C1160,860 1430,680 1740,775 C1760,920 1750,1080 1720,1180 C1360,1120 1020,1160 680,1120 C340,1080 40,1150 -260,1100 C-285,990 -280,860 -260,765 Z",
+          y1: 655, y2: 1180,
+          stops: [[0, "#0ea5e9", 0.28], [0.52, "#7dd3fc", 0.14], [1, "#bae6fd", 0.01]],
+          py: -0.030, freq: 0.49, ax: 26, ay: 20, aRot: 1.4, rotBase: -0.9, p1: 5.0, p2: 3.3
+        },
+        {
+          d: "M-260,845 C130,745 470,915 860,815 C1210,725 1470,860 1740,785 C1760,895 1750,1010 1720,1095 C1370,1030 1050,1115 690,1030 C330,945 50,1085 -260,1015 C-280,955 -280,895 -260,845 Z",
+          y1: 725, y2: 1115,
+          stops: [[0, "#64748b", 0.24], [0.52, "#94a3b8", 0.11], [1, "#cbd5e1", 0.01]],
+          py: -0.022, freq: 0.34, ax: 22, ay: 15, aRot: 1.0, rotBase: 0.3, p1: 0.8, p2: 4.2
+        }
       ];
+
+      function toRgba(hex, a) {
+        const n = parseInt(hex.slice(1), 16);
+        return "rgba(" + ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a.toFixed(3) + ")";
+      }
+
+      const paths = specs.map(function (sp) { return new Path2D(sp.d); });
+      let cachedGrads = [];
+      let cachedMask = null;
+      let cachedTheme = null;
+      let cw = 0, ch = 0, vw = 1280, vh = 720, scaleX = 0.42, scaleY = 0.42, sliceScale = 1;
+
+      function rebuildVeilCache() {
+        vw = Math.max(320, window.innerWidth || 1280);
+        vh = Math.max(320, window.innerHeight || 720);
+        cw = Math.min(Math.max(Math.round(vw * 0.42), 200), 560);
+        ch = Math.min(Math.max(Math.round(vh * 0.42), 200), 380);
+        if (veilCanvas.width !== cw || veilCanvas.height !== ch) {
+          veilCanvas.width = cw;
+          veilCanvas.height = ch;
+        }
+        scaleX = cw / vw;
+        scaleY = ch / vh;
+        sliceScale = Math.max((vw * 1.28) / 1440, (vh * 1.32) / 960);
+
+        const isDark = document.documentElement.classList.contains("midnight");
+        const alphaMul = isDark ? 0.64 : 1.0;
+        cachedTheme = isDark;
+        cachedGrads = specs.map(function (sp) {
+          const g = vCtx.createLinearGradient(504, sp.y1, 648, sp.y2);
+          for (let s = 0; s < sp.stops.length; s++) {
+            const st = sp.stops[s];
+            g.addColorStop(st[0], toRgba(st[1], st[2] * alphaMul));
+          }
+          return g;
+        });
+
+        const mask = vCtx.createLinearGradient(0, 0, 0, ch);
+        mask.addColorStop(0.0, "rgba(0,0,0,0)");
+        mask.addColorStop(0.30, "rgba(0,0,0,0)");
+        mask.addColorStop(0.47, "rgba(0,0,0,0.24)");
+        mask.addColorStop(0.66, "rgba(0,0,0,0.88)");
+        mask.addColorStop(0.80, "rgba(0,0,0,1)");
+        cachedMask = mask;
+      }
+
+      rebuildVeilCache();
 
       let targetY = window.scrollY || 0;
       let prevTargetY = targetY;
@@ -4429,11 +4432,57 @@
       let energyStage2 = 0;
       let wavePhase = 0;
       let lastTime = performance.now();
+      let lastDrawAt = 0;
+      let frameBudget = 24;
       let rafId = 0;
 
       window.addEventListener("scroll", function () {
         targetY = window.scrollY || 0;
       }, { passive: true });
+
+      window.addEventListener("resize", rebuildVeilCache, { passive: true });
+
+      function drawVeilsNow() {
+        const isDark = document.documentElement.classList.contains("midnight");
+        if (isDark !== cachedTheme || !cachedMask) rebuildVeilCache();
+
+        vCtx.setTransform(1, 0, 0, 1, 0, 0);
+        vCtx.globalCompositeOperation = "source-over";
+        vCtx.clearRect(0, 0, cw, ch);
+
+        for (let i = 0; i < specs.length; i++) {
+          const c = specs[i];
+          const p = wavePhase * c.freq;
+          const swell = reduceMotionQuery ? 1 : 1.0 + 0.22 * Math.tanh(energyStage2 / 640);
+          const tx = reduceMotionQuery
+            ? 0
+            : (Math.sin(p + c.p1) * c.ax + Math.cos(p * 0.53 + c.p2) * (c.ax * 0.42)) * swell;
+          const tyWave = reduceMotionQuery
+            ? 0
+            : (Math.cos(p * 0.84 + c.p2) * c.ay + Math.sin(p * 0.41 + c.p1) * (c.ay * 0.38)) * swell;
+          const ty = scrollStage2 * c.py + tyWave;
+          const rot = c.rotBase + (reduceMotionQuery ? 0 : Math.sin(p * 0.62 + c.p1) * c.aRot);
+          const sx = reduceMotionQuery ? 1 : 1 + Math.sin(p * 0.67 + c.p2) * 0.022;
+          const sy = reduceMotionQuery ? 1 : 1 + Math.cos(p * 0.54 + c.p1) * 0.024;
+
+          vCtx.save();
+          vCtx.scale(scaleX, scaleY);
+          vCtx.translate(vw * 0.5 + tx, vh * 0.5 + ty);
+          vCtx.rotate((rot * Math.PI) / 180);
+          vCtx.scale(sx * sliceScale, sy * sliceScale);
+          vCtx.translate(-720, -480);
+          vCtx.fillStyle = cachedGrads[i];
+          vCtx.fill(paths[i]);
+          vCtx.restore();
+        }
+
+        vCtx.globalCompositeOperation = "destination-in";
+        vCtx.fillStyle = cachedMask;
+        vCtx.fillRect(0, 0, cw, ch);
+        vCtx.globalCompositeOperation = "source-over";
+      }
+
+      window.__redrawVeilNow = drawVeilsNow;
 
       function tickVeils(now) {
         const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05);
@@ -4443,7 +4492,6 @@
         prevTargetY = targetY;
         const instSpeed = Math.min(1800, frameDelta / dt);
 
-        // 2段ローパスフィルタでスクロールエネルギーと位置をC1連続化（引き返し・急停止の逆転カクつきを根絶）
         energyStage1 += (instSpeed - energyStage1) * (1 - Math.exp(-5.0 * dt));
         energyStage2 += (energyStage1 - energyStage2) * (1 - Math.exp(-3.2 * dt));
 
@@ -4457,41 +4505,19 @@
 
         const waveBoost = reduceMotionQuery ? 0 : 0.72 * Math.tanh(energyStage2 / 540);
         wavePhase += dt * (1.0 + waveBoost);
-        const swell = reduceMotionQuery ? 1 : 1.0 + 0.22 * Math.tanh(energyStage2 / 640);
 
-        const sharedVeils = window.__veilLayersState || (window.__veilLayersState = configs.map(function () {
-          return { tx: 0, ty: 0, rot: 0, sx: 1, sy: 1 };
-        }));
-
-        if (document.body.getAttribute("data-dino-open") !== "true") {
-          for (let i = 0; i < layers.length; i++) {
-            const c = configs[i] || configs[0];
-            const p = wavePhase * c.freq;
-            const tx = reduceMotionQuery
-              ? 0
-              : (Math.sin(p + c.p1) * c.ax + Math.cos(p * 0.53 + c.p2) * (c.ax * 0.42)) * swell;
-            const tyWave = reduceMotionQuery
-              ? 0
-              : (Math.cos(p * 0.84 + c.p2) * c.ay + Math.sin(p * 0.41 + c.p1) * (c.ay * 0.38)) * swell;
-            const ty = scrollStage2 * c.py + tyWave;
-            const rot = c.rotBase + (reduceMotionQuery ? 0 : Math.sin(p * 0.62 + c.p1) * c.aRot);
-            const sx = reduceMotionQuery ? 1 : 1 + Math.sin(p * 0.67 + c.p2) * 0.022;
-            const sy = reduceMotionQuery ? 1 : 1 + Math.cos(p * 0.54 + c.p1) * 0.024;
-            if (sharedVeils[i]) {
-              sharedVeils[i].tx = tx;
-              sharedVeils[i].ty = ty;
-              sharedVeils[i].rot = rot;
-              sharedVeils[i].sx = sx;
-              sharedVeils[i].sy = sy;
-            }
-            layers[i].style.transform =
-              "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0) rotate(" + rot.toFixed(2) + "deg) scale(" + sx.toFixed(4) + ", " + sy.toFixed(4) + ")";
-          }
+        if (!document.hidden && document.body.getAttribute("data-dino-open") !== "true" && (now - lastDrawAt) >= frameBudget) {
+          const t0 = performance.now();
+          drawVeilsNow();
+          const drawCost = performance.now() - t0;
+          lastDrawAt = now;
+          frameBudget = Math.min(50, Math.max(24, drawCost * 2.5));
         }
 
         rafId = requestAnimationFrame(tickVeils);
       }
 
+      drawVeilsNow();
       rafId = requestAnimationFrame(tickVeils);
       window.addEventListener("beforeunload", function () {
         cancelAnimationFrame(rafId);
