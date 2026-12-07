@@ -176,6 +176,15 @@
       padding: 0 24px 128px;
     }
 
+    body[data-current-page]:not([data-current-page="home"]) .page {
+      padding-bottom: 64px;
+    }
+
+    .view-panel[hidden],
+    .subpage-section[hidden] {
+      display: none !important;
+    }
+
     /* ヒーローエリア：上部に詰めた大きなロゴ＋太い手書きタイトル＋サブ表記 */
     .hero-band {
       display: flex;
@@ -524,18 +533,22 @@
     }
 
     .prompt-btn {
-      min-height: 38px;
-      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 8px 16px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--ink);
       font-size: 13px;
       font-weight: 600;
+      text-decoration: none;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: border-color 0.15s ease, box-shadow 0.18s ease;
+      transition: border-color 0.15s ease, box-shadow 0.18s ease, background-color 0.15s ease;
     }
 
     .prompt-btn:hover {
@@ -544,7 +557,7 @@
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
     }
 
-    /* 趣味4カード */
+    /* 趣味4カード（クリックで専用ページへ遷移） */
     .hobby-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -564,10 +577,39 @@
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
     }
 
+    .hobby-card-btn {
+      width: 100%;
+      text-align: left;
+      color: inherit;
+      cursor: pointer;
+      font: inherit;
+      line-height: inherit;
+    }
+
     .hobby-card:hover {
       transform: translateY(-3px);
       border-color: var(--border-hover);
       box-shadow: var(--glow-hover);
+    }
+
+    .hobby-card:focus-visible,
+    .sub-back-btn:focus-visible,
+    .sub-map-link:focus-visible,
+    .prompt-btn:focus-visible,
+    .mode-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .hobby-more {
+      margin-top: auto;
+      padding-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .hobby-illu {
@@ -577,6 +619,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
       box-shadow: 0 0 12px rgba(14, 165, 233, 0.14);
     }
 
@@ -600,6 +643,197 @@
       font-size: 13px;
       color: var(--ink-sub);
       line-height: 1.65;
+    }
+
+    /* ===== 趣味別サブページ（お絵かき・好きな曲まとめ・ガジェット・おすすめスポット） ===== */
+    .subpage-wrap {
+      padding-top: 64px;
+    }
+
+    .subpage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 26px;
+    }
+
+    .sub-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .sub-back-btn:hover {
+      border-color: var(--border-hover);
+      background: var(--accent-soft);
+      transform: translateX(-2px);
+    }
+
+    .subpage-hero {
+      padding-bottom: 22px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subpage-hero-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .subpage-kicker {
+      margin: 0 0 2px;
+      justify-content: flex-start;
+    }
+
+    .subpage-title {
+      margin: 0;
+      font-family: var(--font-marker);
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--hero-title-color);
+      text-shadow: 0 2px 16px rgba(56, 189, 248, 0.20);
+    }
+
+    .subpage-lead {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-sub);
+      max-width: 68ch;
+    }
+
+    .subpage-hero-actions {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .sub-item-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px 22px;
+    }
+
+    .sub-item-photo-wrap {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .sub-item-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.35s ease;
+    }
+
+    .sub-item-card:hover .sub-item-photo {
+      transform: scale(1.02);
+    }
+
+    .sub-item-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sub-item-meta {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-deep);
+    }
+
+    .sub-item-title {
+      margin: 0;
+      font-family: var(--font-marker);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.35;
+    }
+
+    .sub-item-sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-faint);
+    }
+
+    .sub-item-highlight {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-deep);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sub-item-note {
+      margin: 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      line-height: 1.7;
+    }
+
+    .sub-item-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .sub-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--accent-deep);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .sub-map-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
     }
 
     /* SNSリンク＆更新メモ */
@@ -882,11 +1116,39 @@
       position: fixed;
       left: 50%;
       bottom: max(4px, env(safe-area-inset-bottom, 4px));
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0) scale(1);
       width: min(424px, 100vw);
       height: 112px;
       z-index: 70;
+      opacity: 1;
+      visibility: visible;
       pointer-events: none;
+      transition:
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+      will-change: opacity, transform;
+    }
+
+    body[data-current-page]:not([data-current-page="home"]) .glass-dock-wrap {
+      opacity: 0;
+      transform: translate3d(-50%, 16px, 0) scale(0.96);
+      visibility: hidden;
+      transition:
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.28s;
+    }
+
+    body[data-current-page]:not([data-current-page="home"]) .glass-dock-hit {
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .glass-dock-wrap,
+      body[data-current-page]:not([data-current-page="home"]) .glass-dock-wrap {
+        transition-duration: 0.01ms;
+      }
     }
 
     .glass-dock-frost {
@@ -942,7 +1204,8 @@
       }
 
       .profile-grid,
-      .bottom-grid {
+      .bottom-grid,
+      .sub-items-grid {
         grid-template-columns: 1fr;
       }
 
@@ -961,6 +1224,14 @@
         padding: 0 16px 124px;
       }
 
+      body[data-current-page]:not([data-current-page="home"]) .page {
+        padding-bottom: 52px;
+      }
+
+      .subpage-wrap {
+        padding-top: 58px;
+      }
+
       .toast {
         max-width: calc(100vw - 32px);
         white-space: normal;
@@ -969,7 +1240,7 @@
     }
   </style>
 </head>
-<body>
+<body data-current-page="home">
   <div class="cool-atmosphere" aria-hidden="true"></div>
   <div class="geometric-veil-stage" id="veilStage" aria-hidden="true">
     <canvas id="veilCanvas" class="veil-canvas" aria-hidden="true"></canvas>
@@ -982,121 +1253,122 @@
       </svg>
     </button>
 
-    <!-- ヒーロー（上部に詰めた大きなロゴアニメーション＋太い手書きタイトル＋直下に英語サブタイトル） -->
-    <section class="hero-band">
-      <!-- 中央・特大の枠なしロゴアニメーション（読み込み直後に自動再生・タップでもう一度再生） -->
-      <div class="hero-logo-center" id="logoTapZone" title="タップしてもう一度再生">
-        <div class="logo-video-wrap">
-          <video
-            id="logoAnimVideo"
-            class="logo-video"
-            muted
-            playsinline
-            preload="auto"
-          ></video>
-          <canvas id="logoKeyCanvas" class="logo-key-canvas" aria-hidden="true"></canvas>
-          <div id="logoFallback" class="logo-fallback" aria-hidden="true">
-            <svg viewBox="0 0 320 180" width="100%" height="100%">
-              <defs>
-                <linearGradient id="iceTextGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#0f172a"/>
-                  <stop offset="55%" stop-color="#0284c7"/>
-                  <stop offset="100%" stop-color="#38bdf8"/>
-                </linearGradient>
-              </defs>
-              <ellipse cx="160" cy="96" rx="126" ry="52" transform="rotate(-14 160 96)" fill="none" stroke="url(#iceTextGrad)" stroke-width="4" opacity="0.72"/>
-              <text x="160" y="108" text-anchor="middle" font-size="48" font-weight="700" letter-spacing="12" fill="url(#iceTextGrad)">入名忘</text>
-              <path d="M254 44 L257 54 L267 57 L257 60 L254 70 L251 60 L241 57 L251 54 Z" fill="#38bdf8"/>
-            </svg>
+    <div id="homeView" class="view-panel">
+      <!-- ヒーロー（上部に詰めた大きなロゴアニメーション＋太い手書きタイトル＋直下に英語サブタイトル） -->
+      <section class="hero-band">
+        <!-- 中央・特大の枠なしロゴアニメーション（読み込み直後に自動再生・タップでもう一度再生） -->
+        <div class="hero-logo-center" id="logoTapZone" title="タップしてもう一度再生">
+          <div class="logo-video-wrap">
+            <video
+              id="logoAnimVideo"
+              class="logo-video"
+              muted
+              playsinline
+              preload="auto"
+            ></video>
+            <canvas id="logoKeyCanvas" class="logo-key-canvas" aria-hidden="true"></canvas>
+            <div id="logoFallback" class="logo-fallback" aria-hidden="true">
+              <svg viewBox="0 0 320 180" width="100%" height="100%">
+                <defs>
+                  <linearGradient id="iceTextGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0f172a"/>
+                    <stop offset="55%" stop-color="#0284c7"/>
+                    <stop offset="100%" stop-color="#38bdf8"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="160" cy="96" rx="126" ry="52" transform="rotate(-14 160 96)" fill="none" stroke="url(#iceTextGrad)" stroke-width="4" opacity="0.72"/>
+                <text x="160" y="108" text-anchor="middle" font-size="48" font-weight="700" letter-spacing="12" fill="url(#iceTextGrad)">入名忘</text>
+                <path d="M254 44 L257 54 L267 57 L257 60 L254 70 L251 60 L241 57 L251 54 Z" fill="#38bdf8"/>
+              </svg>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="hero-copy">
-        <h1 class="hero-title">入名忘のホームページ</h1>
-        <p class="hero-kicker">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
-          </svg>
-          Inabo's Personal Website
-        </p>
-        <p class="welcome-lead">入名忘のホームページにようこそ‼️</p>
-      </div>
-    </section>
+        <div class="hero-copy">
+          <h1 class="hero-title">入名忘のホームページ</h1>
+          <p class="hero-kicker">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
+            </svg>
+            Inabo's Personal Website
+          </p>
+          <p class="welcome-lead">入名忘のホームページにようこそ‼️</p>
+        </div>
+      </section>
 
-    <!-- 01 プロフィール＆ピクトセンス紹介 -->
-    <section class="section" id="profile">
-      <div class="sec-head">
-        <h2 class="sec-title">プロフィール</h2>
-        <span class="sec-en">01 / Profile</span>
-      </div>
+      <!-- 01 プロフィール＆ピクトセンス紹介 -->
+      <section class="section" id="profile">
+        <div class="sec-head">
+          <h2 class="sec-title">プロフィール</h2>
+          <span class="sec-en">01 / Profile</span>
+        </div>
 
-      <div class="profile-grid">
-        <article class="cool-card">
-          <div class="profile-header">
-            <button class="avatar-circle" id="profileIconTrigger" type="button" aria-label="プロフィールアイコン">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
-              </svg>
-            </button>
-            <div>
-              <h3 class="profile-name">入名忘（いなぼ）</h3>
-              <p class="profile-role">入名忘(いなぼ) · 学生 · ピクトセンスオーナー「入名忘Room(雑談お絵かき)」</p>
+        <div class="profile-grid">
+          <article class="cool-card">
+            <div class="profile-header">
+              <button class="avatar-circle" id="profileIconTrigger" type="button" aria-label="プロフィールアイコン">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
+                </svg>
+              </button>
+              <div>
+                <h3 class="profile-name">入名忘（いなぼ）</h3>
+                <p class="profile-role">入名忘(いなぼ) · 学生 · ピクトセンスオーナー「入名忘Room(雑談お絵かき)」</p>
+              </div>
             </div>
-          </div>
 
-          <ul class="detail-list">
-            <li>
-              <span class="detail-label">ハンドル名</span>
-              <span>入名忘 / いなぼ</span>
-            </li>
-            <li>
-              <span class="detail-label">属性</span>
-              <span>学生</span>
-            </li>
-            <li>
-              <span class="detail-label">活動場所</span>
-              <span>ピクトセンス「入名忘Room(雑談お絵かき)」オーナー</span>
-            </li>
-            <li>
-              <span class="detail-label">ひとこと</span>
-              <span>お絵かきや音楽、気になるガジェットの話をしたり、自分のペースで楽しんでいます。</span>
-            </li>
-          </ul>
-        </article>
+            <ul class="detail-list">
+              <li>
+                <span class="detail-label">ハンドル名</span>
+                <span>入名忘 / いなぼ</span>
+              </li>
+              <li>
+                <span class="detail-label">属性</span>
+                <span>学生</span>
+              </li>
+              <li>
+                <span class="detail-label">活動場所</span>
+                <span>ピクトセンス「入名忘Room(雑談お絵かき)」オーナー</span>
+              </li>
+              <li>
+                <span class="detail-label">ひとこと</span>
+                <span>お絵かきや音楽、気になるガジェットの話をしたり、自分のペースで楽しんでいます。</span>
+              </li>
+            </ul>
+          </article>
 
-        <article class="room-card">
-          <div>
-            <p class="hero-kicker" style="margin-bottom: 6px;">Pictsense Room</p>
-            <h3 class="room-title">入名忘Room(雑談お絵かき)</h3>
-            <p class="room-desc">
-              ピクトセンスで入名忘がオーナーをしている部屋です。お絵かきを楽しみながら、雑談したり好きなものの話をしたりする部屋です。ゲームはしません!
-            </p>
-            <p class="room-meta-line">お絵かき · 雑談歓迎 · 見学OK · まったり</p>
-          </div>
-
-          <div class="prompt-row">
+          <article class="room-card">
             <div>
-              <span class="prompt-label">今日の運勢おみくじ</span>
-              <span class="prompt-text" id="drawingPrompt">ボタンを押して今日の運勢を引いてみよう！</span>
+              <p class="hero-kicker" style="margin-bottom: 6px;">Pictsense Room</p>
+              <h3 class="room-title">入名忘Room(雑談お絵かき)</h3>
+              <p class="room-desc">
+                ピクトセンスで入名忘がオーナーをしている部屋です。お絵かきを楽しみながら、雑談したり好きなものの話をしたりする部屋です。ゲームはしません!
+              </p>
+              <p class="room-meta-line">お絵かき · 雑談歓迎 · 見学OK · まったり</p>
             </div>
-            <button class="prompt-btn" id="promptBtn" type="button">おみくじを引く</button>
-          </div>
-        </article>
-      </div>
-    </section>
 
-    <!-- 02 趣味 -->
-    <section class="section" id="hobbies">
-      <div class="sec-head">
-        <h2 class="sec-title">好きなこと・趣味</h2>
-        <span class="sec-en">02 / Interests</span>
-      </div>
+            <div class="prompt-row">
+              <div>
+                <span class="prompt-label">今日の運勢おみくじ</span>
+                <span class="prompt-text" id="drawingPrompt">ボタンを押して今日の運勢を引いてみよう！</span>
+              </div>
+              <button class="prompt-btn" id="promptBtn" type="button">おみくじを引く</button>
+            </div>
+          </article>
+        </div>
+      </section>
 
-      <div class="hobby-grid">
-        <article class="hobby-card">
+      <!-- 02 趣味（各カードクリックで専用ページへ） -->
+      <section class="section" id="hobbies">
+        <div class="sec-head">
+          <h2 class="sec-title">好きなこと・趣味</h2>
+          <span class="sec-en">02 / Interests</span>
+        </div>
+
+        <div class="hobby-grid">
+        <button class="hobby-card hobby-card-btn" type="button" data-subpage="drawing" aria-label="お絵かき お絵かき部屋メモへ">
           <div class="hobby-illu tint-ice">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 19l7-7 3 3-7 7-3-3z"/>
               <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
               <path d="M2 2l7.586 7.586"/>
@@ -1104,11 +1376,12 @@
           </div>
           <h3 class="hobby-title">お絵かき</h3>
           <p class="hobby-note">ピクトセンスでの雑談お絵かきや、気が向いたときのらくがき。</p>
-        </article>
+          <span class="hobby-more">お絵かき部屋メモへ →</span>
+        </button>
 
-        <article class="hobby-card">
+        <button class="hobby-card hobby-card-btn" type="button" data-subpage="music" aria-label="音楽鑑賞 好きな曲まとめへ">
           <div class="hobby-illu tint-mono">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 18V5l12-2v13"/>
               <circle cx="6" cy="18" r="3"/>
               <circle cx="18" cy="16" r="3"/>
@@ -1116,88 +1389,556 @@
           </div>
           <h3 class="hobby-title">音楽鑑賞</h3>
           <p class="hobby-note">作業中やお出かけ中にいろんなジャンルの音楽を聴くのが好きです。</p>
-        </article>
+          <span class="hobby-more">好きな曲まとめへ →</span>
+        </button>
 
-        <article class="hobby-card">
+        <button class="hobby-card hobby-card-btn" type="button" data-subpage="gadgets" aria-label="ガジェット ガジェットメモへ">
           <div class="hobby-illu tint-cyan">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
               <line x1="12" y1="18" x2="12.01" y2="18"/>
             </svg>
           </div>
           <h3 class="hobby-title">ガジェット</h3>
           <p class="hobby-note">スマホや周辺機器、便利なアプリやWebの仕組みを触るのが楽しい。</p>
-        </article>
+          <span class="hobby-more">ガジェットメモへ →</span>
+        </button>
 
-        <article class="hobby-card">
+        <button class="hobby-card hobby-card-btn" type="button" data-subpage="outings" aria-label="お出かけ おすすめスポットへ">
           <div class="hobby-illu tint-slate">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="10" r="3"/>
               <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/>
             </svg>
           </div>
           <h3 class="hobby-title">お出かけ</h3>
           <p class="hobby-note">外を散歩したり、気になるスポットへふらっと出かける気分転換。</p>
-        </article>
-      </div>
-    </section>
+          <span class="hobby-more">おすすめスポットへ →</span>
+        </button>
+        </div>
+      </section>
 
-    <!-- 03 リンク＆更新メモ -->
-    <section class="section" id="links">
-      <div class="sec-head">
-        <h2 class="sec-title">各種リンク・メモ</h2>
-        <span class="sec-en">03 / Links &amp; Notes</span>
-      </div>
-
-      <div class="bottom-grid">
-        <div class="links-stack">
-        <a href="https://x.com/urvqdo7EoS4754" target="_blank" rel="noopener noreferrer" class="link-row accent-ice" data-label="X">
-          <div class="link-left">
-            <span class="link-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-            <div class="link-meta">
-              <span class="link-title">X</span>
-              <span class="link-sub">つぶやき・イラストなど · @urvqdo7EoS4754</span>
-            </div>
-          </div>
-          <span class="link-arrow">開く ↗</span>
-        </a>
-        <a href="https://www.instagram.com/ina.5773222?cnvx=dnQ1dGpkZjB5M3l0" target="_blank" rel="noopener noreferrer" class="link-row accent-pink" data-label="Instagram">
-          <div class="link-left">
-            <span class="link-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
-            <div class="link-meta">
-              <span class="link-title">Instagram</span>
-              <span class="link-sub">お出かけ写真・日常メモ · @ina.5773222</span>
-            </div>
-          </div>
-          <span class="link-arrow">開く ↗</span>
-        </a>
-        <a href="https://pictsense.com/" target="_blank" rel="noopener noreferrer" class="link-row accent-cyan" data-label="ピクトセンス">
-          <div class="link-left">
-            <span class="link-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
-            <div class="link-meta">
-              <span class="link-title">ピクトセンス</span>
-              <span class="link-sub">入名忘Room(雑談お絵かき) · pictsense.com</span>
-            </div>
-          </div>
-          <span class="link-arrow">開く ↗</span>
-        </a>
+      <!-- 03 リンク＆更新メモ -->
+      <section class="section" id="links">
+        <div class="sec-head">
+          <h2 class="sec-title">各種リンク・メモ</h2>
+          <span class="sec-en">03 / Links &amp; Notes</span>
         </div>
 
-        <aside class="cool-card">
-          <h3 class="room-title" style="font-size: 16px; margin-bottom: 12px;">おしらせ帳</h3>
-          <ul class="log-list">
-            <li>
-              <span class="log-date">2026.12.06</span>
-              <span>太めの手書きフォントとLiquid Glassメニューを採用し、中央にロゴアニメーションを配置しました。</span>
-            </li>
-            <li>
-              <span class="log-date">2026.12.06</span>
-              <span>X・Instagram・ピクトセンスの各種リンクを追加しました。</span>
-            </li>
-          </ul>
-        </aside>
+        <div class="bottom-grid">
+          <div class="links-stack">
+          <a href="https://x.com/urvqdo7EoS4754" target="_blank" rel="noopener noreferrer" class="link-row accent-ice" data-label="X">
+            <div class="link-left">
+              <span class="link-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+              <div class="link-meta">
+                <span class="link-title">X</span>
+                <span class="link-sub">つぶやき・イラストなど · @urvqdo7EoS4754</span>
+              </div>
+            </div>
+            <span class="link-arrow">開く ↗</span>
+          </a>
+          <a href="https://www.instagram.com/ina.5773222?cnvx=dnQ1dGpkZjB5M3l0" target="_blank" rel="noopener noreferrer" class="link-row accent-pink" data-label="Instagram">
+            <div class="link-left">
+              <span class="link-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
+              <div class="link-meta">
+                <span class="link-title">Instagram</span>
+                <span class="link-sub">お出かけ写真・日常メモ · @ina.5773222</span>
+              </div>
+            </div>
+            <span class="link-arrow">開く ↗</span>
+          </a>
+          <a href="https://pictsense.com/" target="_blank" rel="noopener noreferrer" class="link-row accent-cyan" data-label="ピクトセンス">
+            <div class="link-left">
+              <span class="link-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
+              <div class="link-meta">
+                <span class="link-title">ピクトセンス</span>
+                <span class="link-sub">入名忘Room(雑談お絵かき) · pictsense.com</span>
+              </div>
+            </div>
+            <span class="link-arrow">開く ↗</span>
+          </a>
+          </div>
+
+          <aside class="cool-card">
+            <h3 class="room-title" style="font-size: 16px; margin-bottom: 12px;">おしらせ帳</h3>
+            <ul class="log-list">
+              <li>
+                <span class="log-date">2026.12.06</span>
+                <span>入名忘のホームページ開設しました!</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- 趣味別サブページビュー -->
+    <div id="subpageView" class="view-panel subpage-wrap" hidden>
+      <div class="subpage-topbar">
+        <button type="button" class="sub-back-btn" id="backHomeBtn">← ホームに戻る</button>
       </div>
-    </section>
+
+      <section class="subpage-section" id="page-drawing" data-page-id="drawing" hidden>
+        <div class="subpage-hero">
+          <div class="subpage-hero-head">
+            <div class="hobby-illu tint-ice">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+              <path d="M2 2l7.586 7.586"/>
+            </svg>
+            </div>
+            <div>
+              <p class="hero-kicker subpage-kicker">02-A / Drawing &amp; Pictsense</p>
+              <h1 class="subpage-title">お絵かき・雑談部屋メモ</h1>
+            </div>
+          </div>
+          <p class="subpage-lead">ピクトセンス「入名忘Room(雑談お絵かき)」でのまったりお絵かきや、普段よく描くモチーフ・お題メモのまとめです。</p>
+          <div class="subpage-hero-actions">
+            <a href="https://pictsense.com/" target="_blank" rel="noopener noreferrer" class="prompt-btn sub-ext-link">ピクトセンスを開く ↗</a>
+          </div>
+        </div>
+
+        <div class="sub-items-grid" id="grid-drawing">
+          <article class="cool-card sub-item-card" data-item-id="draw-room">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">お部屋のこと · ピクトセンス · 雑談歓迎 · 見学OK</p>
+                <h3 class="sub-item-title">入名忘Room（雑談お絵かき）</h3>
+                <p class="sub-item-sub">Pictsense オーナー部屋</p>
+              </div>
+              <span class="sub-item-highlight">おすすめ時間帯：夕方〜夜</span>
+            </div>
+            <p class="sub-item-note">ゲームはせず、のんびり雑談しながら好きなものを描く部屋です。初見さんや見守りだけの参加も気楽にどうぞ。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="draw-motif-1">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">らくがきテーマ · アナログ風ペン · 5〜15分</p>
+                <h3 class="sub-item-title">デフォルメキャラと表情れんしゅう</h3>
+                <p class="sub-item-sub">らくがき定番</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">輪郭を太めのペンでさっと描いて、水色やモノトーンで影を少し足すくらいのゆるい絵柄が好きです。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="draw-motif-2">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">らくがきテーマ · メモ描き · ゆる線画</p>
+                <h3 class="sub-item-title">お出かけ先で見かけた小物・カフェメモ</h3>
+                <p class="sub-item-sub">日常スケッチ</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">飲み物のカップや電車の窓からの風景など、気になった形をあとから思い出して簡単に描き残しています。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="draw-tool-1">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">よく使う道具 · Gペン風ブラシ · 太め線画</p>
+                <h3 class="sub-item-title">ブラウザ＆タブレットお絵かき環境</h3>
+                <p class="sub-item-sub">作業まわり</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">線が少しガタついても味になるような、手書き感のある丸ペン・マジック系のブラシをよく選んでいます。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="draw-tool-2">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">お部屋のこと · 音楽 · ガジェット · 今日の出来事</p>
+                <h3 class="sub-item-title">お題リクエスト・まったり雑談ネタ</h3>
+                <p class="sub-item-sub">部屋トーク</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">最近聴いている曲や新しく見つけた便利アプリの話をしながら、みんなでゆるくキャンバスを埋める時間が楽しいです。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="subpage-section" id="page-music" data-page-id="music" hidden>
+        <div class="subpage-hero">
+          <div class="subpage-hero-head">
+            <div class="hobby-illu tint-mono">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18V5l12-2v13"/>
+              <circle cx="6" cy="18" r="3"/>
+              <circle cx="18" cy="16" r="3"/>
+            </svg>
+            </div>
+            <div>
+              <p class="hero-kicker subpage-kicker">02-B / Favorite Music</p>
+              <h1 class="subpage-title">好きな曲まとめ</h1>
+            </div>
+          </div>
+          <p class="subpage-lead">お絵かきや課題の作業中、通学・お出かけの移動中によくリピートしているお気に入りの楽曲リストです。</p>
+        </div>
+
+        <div class="sub-items-grid" id="grid-music">
+          <article class="cool-card sub-item-card" data-item-id="song-1">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">作業・お絵かき用 · アップテンポ · 制作モード</p>
+                <h3 class="sub-item-title">群青</h3>
+                <p class="sub-item-sub">YOASOBI</p>
+              </div>
+              <span class="sub-item-highlight">ヘビロテ曲</span>
+            </div>
+            <p class="sub-item-note">絵を描き始める時や気分を上げたいときに最初に流す一曲。サビの広がり方で手がよく動きます。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="song-2">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">お出かけ・散歩 · ギターロック · 晴れた日の午後</p>
+                <h3 class="sub-item-title">ただ君に晴れ</h3>
+                <p class="sub-item-sub">ヨルシカ</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">天気がいい日に外を歩いているときについ再生したくなる爽やかさ。夏の夕方の空気にも合います。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="song-3">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">作業・お絵かき用 · ボカロ · 疾走感</p>
+                <h3 class="sub-item-title">アスノヨゾラ哨戒班</h3>
+                <p class="sub-item-sub">Orangestar</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">昔からずっと好きな一曲。集中したい作業の後半に聴くと最後まで一気に駆け抜けられます。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="song-4">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">お出かけ・散歩 · ドライブ・移動中 · 爽快</p>
+                <h3 class="sub-item-title">怪獣の花唄</h3>
+                <p class="sub-item-sub">Vaundy</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">電車や散歩のときに聴くと景色が少し映画っぽく見える気がして、外に出る日のプレイリスト定番です。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="song-5">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">夜に聴きたい · アコースティック · 深夜チル</p>
+                <h3 class="sub-item-title">夜明けと蛍</h3>
+                <p class="sub-item-sub">n-buna</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">深夜に黒モードで画面を見ながら静かに作業したり、ぼんやり考え事をしたりするときにぴったりです。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="song-6">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">夜に聴きたい · ピアノ · 歌詞なしBGM</p>
+                <h3 class="sub-item-title">打上花火 / Chill Piano Mix</h3>
+                <p class="sub-item-sub">インスト・作業用BGM</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">雑談しながら絵を描くときや本を読むときは、歌なしの落ち着いたピアノ系BGMもよく流しています。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="subpage-section" id="page-gadgets" data-page-id="gadgets" hidden>
+        <div class="subpage-hero">
+          <div class="subpage-hero-head">
+            <div class="hobby-illu tint-cyan">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+            </div>
+            <div>
+              <p class="hero-kicker subpage-kicker">02-C / Gadgets &amp; Web</p>
+              <h1 class="subpage-title">お気に入りガジェット・Webメモ</h1>
+            </div>
+          </div>
+          <p class="subpage-lead">毎日使っているモバイル機器や周辺アイテム、触っていて面白かったWeb表現やアプリのメモです。</p>
+        </div>
+
+        <div class="sub-items-grid" id="grid-gadgets">
+          <article class="cool-card sub-item-card" data-item-id="gad-1">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">持ち歩き · カメラ · 音楽 · メモ</p>
+                <h3 class="sub-item-title">メインスマートフォン＆軽量ケース</h3>
+                <p class="sub-item-sub">ポケット相棒</p>
+              </div>
+              <span class="sub-item-highlight">毎日愛用</span>
+            </div>
+            <p class="sub-item-note">お出かけ中の写真メモや音楽再生、ふと思いついたアイデアスケッチまで全部ここから始まります。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="gad-2">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">持ち歩き · 外音取り込み · 通学</p>
+                <h3 class="sub-item-title">ワイヤレスイヤホン（ノイキャン付き）</h3>
+                <p class="sub-item-sub">オーディオ</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">街歩きでは外音取り込み、カフェで作業するときはノイキャンに切り替えて集中できるのが便利です。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="gad-3">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">デスク・制作 · 筆圧対応 · 低遅延</p>
+                <h3 class="sub-item-title">スタイラスペン＆お絵かきタブレット</h3>
+                <p class="sub-item-sub">イラスト機材</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">ピクトセンスでも普段のらくがきでも、描き心地が軽くてさっと取り出せる環境を重視しています。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="gad-4">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">Web・アプリ · WebGL · ばね物理 · 単一HTML</p>
+                <h3 class="sub-item-title">Liquid Glass &amp; Canvas アニメーション実験</h3>
+                <p class="sub-item-sub">Web表現研究</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">このホームページ下部のメニューや背景の波みたいに、軽量なのに触っていて気持ちいいUIを作るのが好きです。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="subpage-section" id="page-outings" data-page-id="outings" hidden>
+        <div class="subpage-hero">
+          <div class="subpage-hero-head">
+            <div class="hobby-illu tint-slate">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/>
+            </svg>
+            </div>
+            <div>
+              <p class="hero-kicker subpage-kicker">02-D / Recommended Spots</p>
+              <h1 class="subpage-title">おすすめスポットまとめ</h1>
+            </div>
+          </div>
+          <p class="subpage-lead">夜景の街ぶらや美術館、自然豊かな公園まで、実際に訪れて印象に残ったお気に入りスポットの写真です!写真は全て入名忘撮影です!首都圏が多めです。</p>
+        </div>
+
+        <div class="sub-items-grid" id="grid-outings">
+          <article class="cool-card sub-item-card" data-item-id="spot-shinjuku">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/shinjuku.jpg" alt="夕暮れ後の新宿・靖国通り周辺のネオンと車の光跡" width="1414" height="1414" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">夜景・街ぶら · 夕暮れ〜夜 · スナップ</p>
+                <h3 class="sub-item-title">新宿（大ガード・靖国通り周辺）</h3>
+                <p class="sub-item-sub">東京都新宿区</p>
+              </div>
+              <span class="sub-item-highlight">定番ナイトスポット</span>
+            </div>
+            <p class="sub-item-note">青く暮れていく空にネオンや看板、車のライトが映えるお気に入りの夜景スポット。歩いて眺めるだけでも街のエネルギーを感じられます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%B0%E5%AE%BF%E5%A4%A7%E3%82%AC%E3%83%BC%E3%83%89%E6%9D%B1+%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-kokuritsu-shin">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/kokuritsu_shin.jpg" alt="国立新美術館の吹き抜けガラス壁面と円形カフェ" width="1154" height="1731" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">建築・カフェ · 昼〜夕方 · 展示＆休憩</p>
+                <h3 class="sub-item-title">国立新美術館（サロン・ド・テ ロンド）</h3>
+                <p class="sub-item-sub">東京都港区六本木</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">大きく波打つガラスの壁面と、宙に浮かぶような円形カフェが印象的なスポット。明るいアトリウムを眺めながらのんびり過ごせます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%BD%E7%AB%8B%E6%96%B0%E7%BE%8E%E8%A1%93%E9%A4%A8+%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%85%AD%E6%9C%AC%E6%9C%A8" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-asakusa">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/asakusa.jpg" alt="夜にライトアップされた浅草寺の五重塔" width="1154" height="1731" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">寺社・夜景 · 夜散歩 · ライトアップ</p>
+                <h3 class="sub-item-title">浅草寺・五重塔</h3>
+                <p class="sub-item-sub">東京都台東区浅草</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">夜のライトアップで朱色の建物と五重塔がくっきり浮かび上がる風景。昼のにぎやかさとは違う落ち着いた雰囲気の中を散歩できます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B5%85%E8%8D%89%E5%AF%BA+%E4%BA%94%E9%87%8D%E5%A1%94+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8C%BA" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-ibaraki-flower-park">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/ibaraki_flower_park.jpg" alt="いばらきフラワーパークの高台から望む花々と山並み" width="1731" height="1154" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">自然・お花見 · 休日お出かけ · 高台からの景色</p>
+                <h3 class="sub-item-title">いばらきフラワーパーク</h3>
+                <p class="sub-item-sub">茨城県石岡市</p>
+              </div>
+              <span class="sub-item-highlight">いちおしスポット</span>
+            </div>
+            <p class="sub-item-note">高台から見渡す山の緑と鮮やかな花々がとてもきれいな場所。広い空の下で深呼吸しながら、季節の景色をのんびり楽しめます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%84%E3%81%B0%E3%82%89%E3%81%8D%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF+%E8%8C%A8%E5%9F%8E%E7%9C%8C%E7%9F%B3%E5%B2%A1%E5%B8%82" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-nagoya-tsutaya">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/nagoya_tsutaya.jpg" alt="天井まで続く鏡面の巨大本棚が印象的なTSUTAYA BOOKSTORE 則武新町" width="1154" height="1733" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">建築・本屋 · 屋内スポット · 巨大本棚</p>
+                <h3 class="sub-item-title">名古屋のTSUTAYA（則武新町）</h3>
+                <p class="sub-item-sub">愛知県名古屋市西区</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">天井の鏡に本棚が映り込んでどこまでも続くように見える空間が圧巻。本を眺めながらゆったり過ごせるお気に入りの場所です。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=TSUTAYA+BOOKSTORE+%E5%89%87%E6%AD%A6%E6%96%B0%E7%94%BA+%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%8C%E8%A5%BF%E5%8C%BA" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-kotei-rose-garden">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/kotei_rose_garden.jpg" alt="後庭ローズガーデン周辺の大きなアガベと植物園のガラス温室" width="1224" height="1632" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">自然・植物園 · 公園散歩 · 温室まわり</p>
+                <h3 class="sub-item-title">後庭ローズガーデン</h3>
+                <p class="sub-item-sub">千葉県千葉市美浜区</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">稲毛海浜公園のBOTANICA MUSEUM裏手に広がる植物エリア。大きなアガベや多肉植物、季節の草花を眺めながらのんびり散策できます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%8C%E5%BA%AD%E3%83%AD%E3%83%BC%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3+%E5%8D%83%E8%91%89%E7%9C%8C%E5%8D%83%E8%91%89%E5%B8%8C%E7%BE%8E%E6%B5%9C%E5%8C%BA" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-doripure-rose-garden">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/doripure_rose_garden.jpg" alt="ドリプレローズガーデンのソファでくつろぐ看板猫" width="1630" height="1227" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">カフェ・看板猫 · 自然散策 · のんびり休憩</p>
+                <h3 class="sub-item-title">ドリプレローズガーデン</h3>
+                <p class="sub-item-sub">千葉県君津市</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">森に囲まれた英国風ローズガーデン。お庭やカフェで気持ちよさそうにくつろぐ看板猫たちにも出会えて、とても癒やされる場所です。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%AA%E3%83%97%E3%83%AC%E3%83%BB%E3%83%AD%E3%83%BC%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3+%E5%8D%83%E8%91%89%E7%9C%8C%E5%90%9B%E6%B4%A5%E5%B8%82" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-byobugaura">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/byobugaura.jpg" alt="海沿いに切り立つ屏風ヶ浦の幾重にも重なる地層と断崖" width="1632" height="1224" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">自然・絶景 · 海沿いドライブ · 地層</p>
+                <h3 class="sub-item-title">屏風ヶ浦</h3>
+                <p class="sub-item-sub">千葉県銚子市</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">海沿いに何層にも重なる断崖がずっと続く迫力ある景色。潮風にあたりながら雄大な自然のスケールを間近に感じられます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E9%A2%A8%E3%83%B6%E6%B5%A6+%E5%8D%83%E8%91%89%E7%9C%8C%E9%8A%9A%E5%AD%90%E5%B8%82" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-kitte-garden">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/kitte_garden.jpg" alt="KITTEガーデンから望むライトアップされた東京駅丸の内駅舎の夜景" width="1731" height="1154" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">夜景・街ぶら · 屋上庭園 · 東京駅ビュー</p>
+                <h3 class="sub-item-title">KITTEガーデン</h3>
+                <p class="sub-item-sub">東京都千代田区丸の内</p>
+              </div>
+              <span class="sub-item-highlight">おすすめ夜景</span>
+            </div>
+            <p class="sub-item-note">丸の内駅舎の赤レンガと丸天井、背後にそびえる高層ビル群の夜景を一望できる屋上庭園。電車の行き来も眺められて飽きないスポットです。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=KITTE%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E4%B8%B8%E3%81%AE%E5%86%85" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
 
     <footer class="site-footer">
       <span>© 2026 入名忘（いなぼ） · Inabo's Personal Website</span>
@@ -1292,6 +2033,106 @@
         localStorage.setItem(key, val);
       } catch (e) {}
     }
+
+    // ===== ページ切替（ホーム ⇔ 趣味別サブページ） =====
+    const VALID_SUBPAGES = ["drawing", "music", "gadgets", "outings"];
+    let currentPage = "home";
+    const homeView = document.getElementById("homeView");
+    const subpageView = document.getElementById("subpageView");
+    const backHomeBtn = document.getElementById("backHomeBtn");
+    const subPageSections = Array.from(document.querySelectorAll(".subpage-section"));
+
+    function setHashSafely(pageId) {
+      const nextHash = pageId === "home" ? "#home" : "#" + pageId;
+      try {
+        if (window.location.hash !== nextHash) {
+          if (typeof history !== "undefined" && typeof history.replaceState === "function" && window.location.protocol !== "about:") {
+            history.replaceState(null, "", nextHash);
+          } else {
+            window.location.hash = nextHash;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function openSitePage(pageId, options) {
+      const opts = options || {};
+      const normalized = VALID_SUBPAGES.indexOf(pageId) >= 0 ? pageId : "home";
+      currentPage = normalized;
+      document.body.setAttribute("data-current-page", normalized);
+
+      if (normalized === "home") {
+        if (homeView) homeView.hidden = false;
+        if (subpageView) subpageView.hidden = true;
+        subPageSections.forEach(function (sec) { sec.hidden = true; });
+      } else {
+        if (homeView) homeView.hidden = true;
+        if (subpageView) subpageView.hidden = false;
+        subPageSections.forEach(function (sec) {
+          sec.hidden = sec.getAttribute("data-page-id") !== normalized;
+        });
+      }
+
+      if (opts.updateHash !== false) {
+        setHashSafely(normalized);
+      }
+
+      if (opts.scrollTop !== false) {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      const glassDockEl = document.querySelector(".glass-dock-wrap");
+      if (glassDockEl) {
+        glassDockEl.setAttribute("aria-hidden", normalized === "home" ? "false" : "true");
+      }
+
+      if (normalized === "home") {
+        if (typeof updateNavTops === "function") updateNavTops();
+        if (opts.scrollTop !== false && typeof sel !== "undefined") {
+          sel = 0;
+          if (typeof updateTabAria === "function") updateTabAria();
+          if (typeof animating !== "undefined") animating = true;
+          if (typeof wakeGlass === "function") wakeGlass();
+        }
+        if (typeof invalidateBackdropNodes === "function") invalidateBackdropNodes();
+        if (typeof syncTextures === "function") syncTextures();
+      }
+
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: "inabo-page-changed", page: normalized }, "*");
+        }
+      } catch (e) {}
+    }
+
+    document.querySelectorAll("[data-subpage]").forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        const targetPage = trigger.getAttribute("data-subpage");
+        if (targetPage) openSitePage(targetPage);
+      });
+    });
+
+    if (backHomeBtn) {
+      backHomeBtn.addEventListener("click", function () {
+        openSitePage("home");
+      });
+    }
+
+    window.addEventListener("hashchange", function () {
+      const h = (window.location.hash || "").replace(/^#/, "");
+      if (VALID_SUBPAGES.indexOf(h) >= 0) {
+        openSitePage(h, { updateHash: false });
+      } else if (h === "home" || h === "") {
+        openSitePage("home", { updateHash: false });
+      }
+    });
+
+    window.addEventListener("message", function (e) {
+      if (!e || !e.data) return;
+      if (e.data.type === "inabo-navigate" && typeof e.data.page === "string") {
+        openSitePage(e.data.page);
+      }
+    });
 
     // ===== Liquid Glass フローティングメニュー（WebGL屈折レンズ＋ばね物理） =====
     const dockWrap = document.querySelector(".glass-dock-wrap");
@@ -1465,10 +2306,16 @@
       });
     }
 
-    // 軽量リアリティ背景キャプチャ用キャッシュ（起動時に1度だけDOM参照、フォント＆色はテーマ切替時のみ更新）
+    // 軽量リアリティ背景キャプチャ用キャッシュ
     let proxyBoxNodes = null;
     let proxyTextNodes = null;
     let cachedTextTheme = "";
+
+    function invalidateBackdropNodes() {
+      proxyBoxNodes = null;
+      proxyTextNodes = null;
+      cachedTextTheme = "";
+    }
 
     function ensureBackdropCache(isDark) {
       if (!proxyBoxNodes) {
@@ -1482,7 +2329,7 @@
           return { el: el, kind: kind };
         });
         proxyTextNodes = Array.from(document.querySelectorAll(
-          ".page .sec-title, .page .sec-en, .page .profile-name, .page .profile-role, .page .detail-label, .page .detail-list span, .page .room-title, .page .room-desc, .page .prompt-label, .page #drawingPrompt, .page .prompt-btn, .page .hobby-title, .page .hobby-note, .page .link-title, .page .link-sub, .page .footer-note"
+          ".page .sec-title, .page .sec-en, .page .profile-name, .page .profile-role, .page .detail-label, .page .detail-list span, .page .room-title, .page .room-desc, .page .prompt-label, .page #drawingPrompt, .page .prompt-btn, .page .hobby-title, .page .hobby-note, .page .link-title, .page .link-sub, .page .sub-item-title, .page .sub-item-note, .page .subpage-title"
         )).map(function (el) {
           return { el: el, font: "600 13px sans-serif", color: "#0f172a" };
         });
@@ -1592,7 +2439,6 @@
       const vh = window.innerHeight || H;
       ensureBackdropCache(isDark);
 
-      // 1. 実背景のシルクウェーブCanvasを1回のdrawImageでそのまま切り抜き転写（超軽量）
       const vCanvas = window.__veilCanvasEl;
       if (vCanvas && vCanvas.width > 0 && vCanvas.height > 0) {
         const sxRatio = vCanvas.width / vw;
@@ -1606,7 +2452,6 @@
         }
       }
 
-      // 2. ドック背面に重なるカード・見出し・ボタン・文字だけを軽量プロキシ描画（getComputedStyleゼロ）
       if (proxyBoxNodes) {
         const topCut = dockRect.top - 16;
         const botCut = dockRect.bottom + 16;
@@ -1659,7 +2504,6 @@
         }
       }
 
-      // 3. その上に半透明フロストピル本体を重ね（上下のレンズ張り出し部分は100%実背景のみ）
       bgX.save();
       bgX.shadowColor = isDark ? "rgba(0,0,0,0.40)" : "rgba(9,13,22,0.13)";
       bgX.shadowBlur = 16;
@@ -1738,7 +2582,7 @@
       navTargetTops[0] = 0;
       for (let i = 1; i < NAV_TARGETS.length; i++) {
         const el = document.getElementById(NAV_TARGETS[i]);
-        navTargetTops[i] = el ? el.offsetTop : 0;
+        navTargetTops[i] = el && currentPage === "home" ? el.offsetTop : 0;
       }
     }
 
@@ -1768,6 +2612,9 @@
     }
 
     function navigateToTab(idx) {
+      if (currentPage !== "home") {
+        openSitePage("home", { scrollTop: false });
+      }
       sel = idx;
       updateTabAria();
       animating = true;
@@ -1846,10 +2693,9 @@
     stage.addEventListener("pointerup", endGlassDrag);
     stage.addEventListener("pointercancel", endGlassDrag);
 
-    // スクロール位置に合わせてアクティブタブを追従（キャッシュ済みoffsetTop＆RAF間引きで高速スクロール時も軽量）
     function runScrollSpy() {
       scrollSpyPending = false;
-      if (held || drag || performance.now() < scrollLockUntil) return;
+      if (currentPage !== "home" || held || drag || performance.now() < scrollLockUntil) return;
       const y = (window.scrollY || 0) + window.innerHeight * 0.35;
       let active = 0;
       for (let i = 1; i < navTargetTops.length; i++) {
@@ -1987,6 +2833,14 @@
       });
     }
     wakeGlass();
+
+    // 初期ハッシュを確認して該当ページを開く
+    (function initRouteFromHash() {
+      const initialHash = (window.location.hash || "").replace(/^#/, "");
+      if (VALID_SUBPAGES.indexOf(initialHash) >= 0) {
+        openSitePage(initialHash, { updateHash: false });
+      }
+    })();
 
     // ===== 白・水色 / 黒・水色 モード切替 =====
     const modeToggle = document.getElementById("modeToggle");
@@ -2699,7 +3553,7 @@
       "RywAAAMA7hlwAAADAAADAAOPAAAAIQGePWkT/wAAAwAAAwAAAwAAAwAAAwAAAwAAAwAAAwCXgAAAACEBnj9uT/8AAAMAAAMAAAMAJ7TbtAAAAwAAAwAAAwAAP8EAAABfQZokNQgtqTKYBG/94QAAAwAAAwNKekYF7/UF1PM0mg0jtmtwttvvaT4jefqHgqEju/jj874nyZG7KvXi0nzGtF9E+PMq4cQAWUnJ6OfqdMcDPjKBBwe6egBVjsWLaLgAAAAsQZ5CZJREXE8AAD4De4AAAMNgyRF5f02ebTZdsAAAAwL+dcAAAAMAAAMADZkAAAAhAZ5haRE/AAADAAADAAADAB8T51wAAAMAAAMAAAMAAA9ZAAAAIQGeY25P/wAAAwAAAwAAAwAntNu0AAADAAADAAADAAA/wAAAAPJBmmg1CC2pMpgEb/3hAAADAAAYc9wsebskSm4qAA7wi+lBZYawes0ha7q6nODChOHt8DHkx41pdj05",
       "juKy8uBrIX4adMuyd6H69EeILFvwG35JJpffA3v5Uy0HFLLD4+5SvvAUpjIJP0cfyIZh74Zb6uqp8jRRhtC4aHNIUxpzm3dZ9NO1huH9quMS5mVyyiffMuR0S8Y0cNtkK8zPdoA11M7OLjzw+VRSpVGPskEbqanxcAjChuzGjKN3nJD6ir3bpT7DwPrwCBHC8i14iHUpTJBcQpVOJvpmvB05Ya1QGmG6RK/Em4QVgUcJKzfy/jk54AAAACxBnoZklERcTwAAPgN7gAAAw2DJEXl/TZ5tNl2wAAADAv51wAAAAwAAAwANmQAAACEBnqVpET8AAAMAAAMAAAMAHxPnXAAAAwAAAwAAAwAAD1gAAAAhAZ6nbk//AAADAAADAAADACe027QAAAMAAAMAAAMAAD/BAAAA5EGaqTUILakymAR//fEAAAMAE/9iNs08HIzVrqQmx2H8JOPRtrmdPneO/CUnlvzWIyziCGXtxMkUqO3vU1CiJx5X",
       "bV7Q1bAq97vSsfk4psE8+6/CwjTn5L+90C2k3snGXMl5Jh0HDecFXiy+kWagOWFXckVgs/B4/glDnPym5Lm+c4adP7G/DRijd+CLmd7E0bJASVwt9chy4LAKS9cC5v2/TZIG08rx1bOdOyh6BJXxLoMW+DI/bOJfocWbMHR2zgzUd0SoqHhHiw+gGqpRquhe1hB56OtyDCDz0dbTUk4pR4yOPw=="
-    ];
+];
     let embeddedLogoObjectUrl = null;
     function getEmbeddedLogoSrc() {
       if (embeddedLogoObjectUrl) return embeddedLogoObjectUrl;
@@ -2971,6 +3825,7 @@
     document.addEventListener("keydown", function (e) {
       if (gameOverlay.classList.contains("open")) return;
       if (document.body.getAttribute("data-dino-open") === "true") return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
       if (e.key.length === 1) {
         keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-5);
         if (keyBuffer === "inabo") {
@@ -4305,7 +5160,6 @@
         }
       }, true);
 
-      // プロフィールアイコン5回タップで起動
       const profileIconTrigger = document.getElementById("profileIconTrigger");
       let profileTapCount = 0;
       let profileTapTimer = null;
@@ -4327,7 +5181,7 @@
       }
     })();
 
-    // ===== 常時なめらかに波打つ軽量Canvas2D曲線シルクベール（0.55x解像度・マスク内蔵・キャッシュ勾配） =====
+    // ===== 常時なめらかに波打つ軽量Canvas2D曲線シルクベール =====
     (function initGeometricVeils() {
       const veilCanvas = document.getElementById("veilCanvas");
       if (!veilCanvas) return;
