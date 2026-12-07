@@ -462,7 +462,7 @@
     }
 
     .detail-label {
-      width: 86px;
+      width: 92px;
       flex-shrink: 0;
       font-size: 13px;
       font-weight: 600;
@@ -814,7 +814,8 @@
       margin-top: 2px;
     }
 
-    .sub-map-link {
+    .sub-map-link,
+    .sub-yt-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -830,7 +831,8 @@
       transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.18s ease;
     }
 
-    .sub-map-link:hover {
+    .sub-map-link:hover,
+    .sub-yt-link:hover {
       border-color: var(--accent);
       background: var(--accent-soft);
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
@@ -948,7 +950,7 @@
       margin-bottom: 2px;
     }
 
-    /* フッター＆隠しヒント */
+    /* フッター */
     .site-footer {
       margin-top: 56px;
       padding-top: 22px;
@@ -962,24 +964,11 @@
       color: var(--ink-sub);
     }
 
-    .secret-hint-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 40px;
-      background: none;
-      border: none;
-      padding: 8px 10px;
-      font-size: 12.5px;
+    .footer-secret-hint {
+      font-size: 12px;
       color: var(--ink-faint);
-      cursor: pointer;
-      opacity: 0.78;
-      transition: opacity 0.2s ease, color 0.2s ease;
-    }
-
-    .secret-hint-btn:hover {
-      opacity: 1;
-      color: var(--accent-deep);
+      letter-spacing: 0.04em;
+      user-select: none;
     }
 
     /* トースト通知 */
@@ -1005,110 +994,6 @@
     .toast.show {
       opacity: 1;
       transform: translate(-50%, 0);
-    }
-
-    /* 隠しミニゲーム モーダル */
-    .game-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(7, 10, 16, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .game-overlay.open {
-      display: flex;
-    }
-
-    .game-modal {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .game-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .game-title {
-      margin: 0;
-      font-family: var(--font-marker);
-      font-size: 17px;
-      font-weight: 400;
-    }
-
-    .game-close {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-tinted);
-      color: var(--ink);
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .game-stats {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--ink-sub);
-      margin-bottom: 10px;
-    }
-
-    .canvas-wrap {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #0b111a;
-      touch-action: none;
-    }
-
-    #gameCanvas {
-      display: block;
-      width: 100%;
-      height: 320px;
-    }
-
-    .game-over-screen {
-      position: absolute;
-      inset: 0;
-      background: rgba(7, 10, 16, 0.88);
-      color: #f8fafc;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .game-over-screen.show {
-      display: flex;
-    }
-
-    .game-guide {
-      margin: 10px 0 0;
-      font-size: 12px;
-      color: var(--ink-sub);
-      text-align: center;
     }
 
     /* ===== Liquid Glass フローティングメニュー ===== */
@@ -1313,7 +1198,7 @@
               </button>
               <div>
                 <h3 class="profile-name">入名忘（いなぼ）</h3>
-                <p class="profile-role">入名忘(いなぼ) · 学生 · ピクトセンスオーナー「入名忘Room(雑談お絵かき)」</p>
+                <p class="profile-role">入名忘(いなぼ) · 学生 · ピクトセンス「入名忘Room(雑談お絵かき)」のオーナー。</p>
               </div>
             </div>
 
@@ -1331,8 +1216,20 @@
                 <span>ピクトセンス「入名忘Room(雑談お絵かき)」オーナー</span>
               </li>
               <li>
+                <span class="detail-label">好きな色</span>
+                <span>白・黒（無彩色）</span>
+              </li>
+              <li>
+                <span class="detail-label">好きな動物</span>
+                <span>猫</span>
+              </li>
+              <li>
+                <span class="detail-label">嫌いな食べ物</span>
+                <span>ところてん・レバー・くず餅・カクテキ</span>
+              </li>
+              <li>
                 <span class="detail-label">ひとこと</span>
-                <span>お絵かきや音楽、気になるガジェットの話をしたり、自分のペースで楽しんでいます。</span>
+                <span>お絵かきや音楽、趣味の話をしたり、適当に楽しんでいます。</span>
               </li>
             </ul>
           </article>
@@ -1344,7 +1241,7 @@
               <p class="room-desc">
                 ピクトセンスで入名忘がオーナーをしている部屋です。お絵かきを楽しみながら、雑談したり好きなものの話をしたりする部屋です。ゲームはしません!
               </p>
-              <p class="room-meta-line">お絵かき · 雑談歓迎 · 見学OK · まったり</p>
+              <p class="room-meta-line">お絵かき · 雑談歓迎 · まったり · ゲーム✗</p>
             </div>
 
             <div class="prompt-row">
@@ -1400,7 +1297,7 @@
             </svg>
           </div>
           <h3 class="hobby-title">ガジェット</h3>
-          <p class="hobby-note">スマホや周辺機器、便利なアプリやWebの仕組みを触るのが楽しい。</p>
+          <p class="hobby-note">スマホや周辺機器、写真などが楽しい。</p>
           <span class="hobby-more">ガジェットメモへ →</span>
         </button>
 
@@ -1412,7 +1309,7 @@
             </svg>
           </div>
           <h3 class="hobby-title">お出かけ</h3>
-          <p class="hobby-note">外を散歩したり、気になるスポットへふらっと出かける気分転換。</p>
+          <p class="hobby-note">少し遠くで散歩したり、気になるスポットへふらっとお出かけ。</p>
           <span class="hobby-more">おすすめスポットへ →</span>
         </button>
         </div>
@@ -1432,7 +1329,7 @@
               <span class="link-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
               <div class="link-meta">
                 <span class="link-title">X</span>
-                <span class="link-sub">つぶやき・イラストなど · @urvqdo7EoS4754</span>
+                <span class="link-sub">撮った写真など · @urvqdo7EoS4754</span>
               </div>
             </div>
             <span class="link-arrow">開く ↗</span>
@@ -1442,7 +1339,7 @@
               <span class="link-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></span>
               <div class="link-meta">
                 <span class="link-title">Instagram</span>
-                <span class="link-sub">お出かけ写真・日常メモ · @ina.5773222</span>
+                <span class="link-sub">お出かけ・日常 · @ina.5773222</span>
               </div>
             </div>
             <span class="link-arrow">開く ↗</span>
@@ -1533,28 +1430,6 @@
             </div>
             <p class="sub-item-note">飲み物のカップや電車の窓からの風景など、気になった形をあとから思い出して簡単に描き残しています。</p>
           </article>
-          <article class="cool-card sub-item-card" data-item-id="draw-tool-1">
-            <div class="sub-item-top">
-              <div>
-                <p class="sub-item-meta">よく使う道具 · Gペン風ブラシ · 太め線画</p>
-                <h3 class="sub-item-title">ブラウザ＆タブレットお絵かき環境</h3>
-                <p class="sub-item-sub">作業まわり</p>
-              </div>
-              
-            </div>
-            <p class="sub-item-note">線が少しガタついても味になるような、手書き感のある丸ペン・マジック系のブラシをよく選んでいます。</p>
-          </article>
-          <article class="cool-card sub-item-card" data-item-id="draw-tool-2">
-            <div class="sub-item-top">
-              <div>
-                <p class="sub-item-meta">お部屋のこと · 音楽 · ガジェット · 今日の出来事</p>
-                <h3 class="sub-item-title">お題リクエスト・まったり雑談ネタ</h3>
-                <p class="sub-item-sub">部屋トーク</p>
-              </div>
-              
-            </div>
-            <p class="sub-item-note">最近聴いている曲や新しく見つけた便利アプリの話をしながら、みんなでゆるくキャンバスを埋める時間が楽しいです。</p>
-          </article>
         </div>
       </section>
 
@@ -1587,6 +1462,14 @@
               <span class="sub-item-highlight">ヘビロテ曲</span>
             </div>
             <p class="sub-item-note">絵を描き始める時や気分を上げたいときに最初に流す一曲。サビの広がり方で手がよく動きます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-yt-link" href="https://www.youtube.com/watch?v=Y4nEEZwckuU" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <span>YouTubeで聴く ↗</span>
+              </a>
+            </div>
           </article>
           <article class="cool-card sub-item-card" data-item-id="song-2">
             <div class="sub-item-top">
@@ -1598,6 +1481,14 @@
               
             </div>
             <p class="sub-item-note">天気がいい日に外を歩いているときについ再生したくなる爽やかさ。夏の夕方の空気にも合います。</p>
+            <div class="sub-item-actions">
+              <a class="sub-yt-link" href="https://www.youtube.com/watch?v=-VKIqrvVOpo" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <span>YouTubeで聴く ↗</span>
+              </a>
+            </div>
           </article>
           <article class="cool-card sub-item-card" data-item-id="song-3">
             <div class="sub-item-top">
@@ -1609,6 +1500,14 @@
               
             </div>
             <p class="sub-item-note">昔からずっと好きな一曲。集中したい作業の後半に聴くと最後まで一気に駆け抜けられます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-yt-link" href="https://www.youtube.com/watch?v=XogSflwXgpw" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <span>YouTubeで聴く ↗</span>
+              </a>
+            </div>
           </article>
           <article class="cool-card sub-item-card" data-item-id="song-4">
             <div class="sub-item-top">
@@ -1620,6 +1519,14 @@
               
             </div>
             <p class="sub-item-note">電車や散歩のときに聴くと景色が少し映画っぽく見える気がして、外に出る日のプレイリスト定番です。</p>
+            <div class="sub-item-actions">
+              <a class="sub-yt-link" href="https://www.youtube.com/watch?v=UM9XNpgrqVk" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <span>YouTubeで聴く ↗</span>
+              </a>
+            </div>
           </article>
           <article class="cool-card sub-item-card" data-item-id="song-5">
             <div class="sub-item-top">
@@ -1631,6 +1538,14 @@
               
             </div>
             <p class="sub-item-note">深夜に黒モードで画面を見ながら静かに作業したり、ぼんやり考え事をしたりするときにぴったりです。</p>
+            <div class="sub-item-actions">
+              <a class="sub-yt-link" href="https://www.youtube.com/watch?v=nDbNRb9gOr4" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <span>YouTubeで聴く ↗</span>
+              </a>
+            </div>
           </article>
           <article class="cool-card sub-item-card" data-item-id="song-6">
             <div class="sub-item-top">
@@ -1642,6 +1557,14 @@
               
             </div>
             <p class="sub-item-note">雑談しながら絵を描くときや本を読むときは、歌なしの落ち着いたピアノ系BGMもよく流しています。</p>
+            <div class="sub-item-actions">
+              <a class="sub-yt-link" href="https://www.youtube.com/watch?v=1lk6-Flk5Zk" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+                <span>YouTubeで聴く ↗</span>
+              </a>
+            </div>
           </article>
         </div>
       </section>
@@ -1697,17 +1620,6 @@
             </div>
             <p class="sub-item-note">ピクトセンスでも普段のらくがきでも、描き心地が軽くてさっと取り出せる環境を重視しています。</p>
           </article>
-          <article class="cool-card sub-item-card" data-item-id="gad-4">
-            <div class="sub-item-top">
-              <div>
-                <p class="sub-item-meta">Web・アプリ · WebGL · ばね物理 · 単一HTML</p>
-                <h3 class="sub-item-title">Liquid Glass &amp; Canvas アニメーション実験</h3>
-                <p class="sub-item-sub">Web表現研究</p>
-              </div>
-              
-            </div>
-            <p class="sub-item-note">このホームページ下部のメニューや背景の波みたいに、軽量なのに触っていて気持ちいいUIを作るのが好きです。</p>
-          </article>
         </div>
       </section>
 
@@ -1729,6 +1641,144 @@
         </div>
 
         <div class="sub-items-grid" id="grid-outings">
+          <article class="cool-card sub-item-card" data-item-id="spot-kitte-garden">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/kitte_garden.jpg" alt="KITTEガーデンから望むライトアップされた東京駅丸の内駅舎の夜景" width="1731" height="1154" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">夜景・街ぶら · 屋上庭園 · 東京駅ビュー</p>
+                <h3 class="sub-item-title">KITTEガーデン</h3>
+                <p class="sub-item-sub">東京都千代田区丸の内</p>
+              </div>
+              <span class="sub-item-highlight">おすすめ夜景</span>
+            </div>
+            <p class="sub-item-note">丸の内駅舎の赤レンガと丸天井、背後にそびえる高層ビル群の夜景を一望できる屋上庭園。電車の行き来も眺められて飽きないスポットです。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=KITTE%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E4%B8%B8%E3%81%AE%E5%86%85" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-ibaraki-flower-park">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/ibaraki_flower_park.jpg" alt="いばらきフラワーパークの高台から望む花々と山並み" width="1731" height="1154" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">自然・お花見 · 休日お出かけ · 高台からの景色</p>
+                <h3 class="sub-item-title">いばらきフラワーパーク</h3>
+                <p class="sub-item-sub">茨城県石岡市</p>
+              </div>
+              <span class="sub-item-highlight">いちおしスポット</span>
+            </div>
+            <p class="sub-item-note">高台から見渡す山の緑と鮮やかな花々がとてもきれいな場所。広い空の下で深呼吸しながら、季節の景色をのんびり楽しめます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%84%E3%81%B0%E3%82%89%E3%81%8D%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF+%E8%8C%A8%E5%9F%8E%E7%9C%8C%E7%9F%B3%E5%B2%A1%E5%B8%82" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-doripure-rose-garden">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/doripure_rose_garden.jpg" alt="ドリプレローズガーデンのソファでくつろぐ看板猫" width="1630" height="1227" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">カフェ・看板猫 · 自然散策 · のんびり休憩</p>
+                <h3 class="sub-item-title">ドリプレローズガーデン</h3>
+                <p class="sub-item-sub">千葉県君津市</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">森に囲まれた英国風ローズガーデン。お庭やカフェで気持ちよさそうにくつろぐ看板猫たちにも出会えて、とても癒やされる場所です。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%AA%E3%83%97%E3%83%AC%E3%83%BB%E3%83%AD%E3%83%BC%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3+%E5%8D%83%E8%91%89%E7%9C%8C%E5%90%9B%E6%B4%A5%E5%B8%82" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-kotei-rose-garden">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/kotei_rose_garden.jpg" alt="後庭ローズガーデン周辺の大きなアガベと植物園のガラス温室" width="1224" height="1632" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">自然・植物園 · 公園散歩 · 温室まわり</p>
+                <h3 class="sub-item-title">後庭ローズガーデン</h3>
+                <p class="sub-item-sub">千葉県千葉市美浜区</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">稲毛海浜公園のBOTANICA MUSEUM裏手に広がる植物エリア。大きなアガベや多肉植物、季節の草花を眺めながらのんびり散策できます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%8C%E5%BA%AD%E3%83%AD%E3%83%BC%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3+%E5%8D%83%E8%91%89%E7%9C%8C%E5%8D%83%E8%91%89%E5%B8%82%E7%BE%8E%E6%B5%9C%E5%8C%BA" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-nagoya-tsutaya">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/nagoya_tsutaya.jpg" alt="天井まで続く鏡面の巨大本棚が印象的なTSUTAYA BOOKSTORE 則武新町" width="1154" height="1733" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">建築・本屋 · 屋内スポット · 巨大本棚</p>
+                <h3 class="sub-item-title">名古屋のTSUTAYA（則武新町）</h3>
+                <p class="sub-item-sub">愛知県名古屋市西区</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">天井の鏡に本棚が映り込んでどこまでも続くように見える空間が圧巻。本を眺めながらゆったり過ごせるお気に入りの場所です。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=TSUTAYA+BOOKSTORE+%E5%89%87%E6%AD%A6%E6%96%B0%E7%94%BA+%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%8C%E8%A5%BF%E5%8C%BA" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="spot-byobugaura">
+            <div class="sub-item-photo-wrap">
+              <img class="sub-item-photo" src="images/byobugaura.jpg" alt="海沿いに切り立つ屏風ヶ浦の幾重にも重なる地層と断崖" width="1632" height="1224" loading="lazy">
+            </div>
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">自然・絶景 · 海沿いドライブ · 地層</p>
+                <h3 class="sub-item-title">屏風ヶ浦</h3>
+                <p class="sub-item-sub">千葉県銚子市</p>
+              </div>
+              
+            </div>
+            <p class="sub-item-note">海沿いに何層にも重なる断崖がずっと続く迫力ある景色。潮風にあたりながら雄大な自然のスケールを間近に感じられます。</p>
+            <div class="sub-item-actions">
+              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E9%A2%A8%E3%83%B6%E6%B5%A6+%E5%8D%83%E8%91%89%E7%9C%8C%E9%8A%9A%E5%AD%90%E5%B8%82" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Googleマップで見る ↗</span>
+              </a>
+            </div>
+          </article>
           <article class="cool-card sub-item-card" data-item-id="spot-shinjuku">
             <div class="sub-item-photo-wrap">
               <img class="sub-item-photo" src="images/shinjuku.jpg" alt="夕暮れ後の新宿・靖国通り周辺のネオンと車の光跡" width="1414" height="1414" loading="lazy">
@@ -1798,156 +1848,13 @@
               </a>
             </div>
           </article>
-          <article class="cool-card sub-item-card" data-item-id="spot-ibaraki-flower-park">
-            <div class="sub-item-photo-wrap">
-              <img class="sub-item-photo" src="images/ibaraki_flower_park.jpg" alt="いばらきフラワーパークの高台から望む花々と山並み" width="1731" height="1154" loading="lazy">
-            </div>
-            <div class="sub-item-top">
-              <div>
-                <p class="sub-item-meta">自然・お花見 · 休日お出かけ · 高台からの景色</p>
-                <h3 class="sub-item-title">いばらきフラワーパーク</h3>
-                <p class="sub-item-sub">茨城県石岡市</p>
-              </div>
-              <span class="sub-item-highlight">いちおしスポット</span>
-            </div>
-            <p class="sub-item-note">高台から見渡す山の緑と鮮やかな花々がとてもきれいな場所。広い空の下で深呼吸しながら、季節の景色をのんびり楽しめます。</p>
-            <div class="sub-item-actions">
-              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%84%E3%81%B0%E3%82%89%E3%81%8D%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E3%83%91%E3%83%BC%E3%82%AF+%E8%8C%A8%E5%9F%8E%E7%9C%8C%E7%9F%B3%E5%B2%A1%E5%B8%82" target="_blank" rel="noopener noreferrer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Googleマップで見る ↗</span>
-              </a>
-            </div>
-          </article>
-          <article class="cool-card sub-item-card" data-item-id="spot-nagoya-tsutaya">
-            <div class="sub-item-photo-wrap">
-              <img class="sub-item-photo" src="images/nagoya_tsutaya.jpg" alt="天井まで続く鏡面の巨大本棚が印象的なTSUTAYA BOOKSTORE 則武新町" width="1154" height="1733" loading="lazy">
-            </div>
-            <div class="sub-item-top">
-              <div>
-                <p class="sub-item-meta">建築・本屋 · 屋内スポット · 巨大本棚</p>
-                <h3 class="sub-item-title">名古屋のTSUTAYA（則武新町）</h3>
-                <p class="sub-item-sub">愛知県名古屋市西区</p>
-              </div>
-              
-            </div>
-            <p class="sub-item-note">天井の鏡に本棚が映り込んでどこまでも続くように見える空間が圧巻。本を眺めながらゆったり過ごせるお気に入りの場所です。</p>
-            <div class="sub-item-actions">
-              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=TSUTAYA+BOOKSTORE+%E5%89%87%E6%AD%A6%E6%96%B0%E7%94%BA+%E6%84%9B%E7%9F%A5%E7%9C%8C%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%8C%E8%A5%BF%E5%8C%BA" target="_blank" rel="noopener noreferrer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Googleマップで見る ↗</span>
-              </a>
-            </div>
-          </article>
-          <article class="cool-card sub-item-card" data-item-id="spot-kotei-rose-garden">
-            <div class="sub-item-photo-wrap">
-              <img class="sub-item-photo" src="images/kotei_rose_garden.jpg" alt="後庭ローズガーデン周辺の大きなアガベと植物園のガラス温室" width="1224" height="1632" loading="lazy">
-            </div>
-            <div class="sub-item-top">
-              <div>
-                <p class="sub-item-meta">自然・植物園 · 公園散歩 · 温室まわり</p>
-                <h3 class="sub-item-title">後庭ローズガーデン</h3>
-                <p class="sub-item-sub">千葉県千葉市美浜区</p>
-              </div>
-              
-            </div>
-            <p class="sub-item-note">稲毛海浜公園のBOTANICA MUSEUM裏手に広がる植物エリア。大きなアガベや多肉植物、季節の草花を眺めながらのんびり散策できます。</p>
-            <div class="sub-item-actions">
-              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%8C%E5%BA%AD%E3%83%AD%E3%83%BC%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3+%E5%8D%83%E8%91%89%E7%9C%8C%E5%8D%83%E8%91%89%E5%B8%8C%E7%BE%8E%E6%B5%9C%E5%8C%BA" target="_blank" rel="noopener noreferrer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Googleマップで見る ↗</span>
-              </a>
-            </div>
-          </article>
-          <article class="cool-card sub-item-card" data-item-id="spot-doripure-rose-garden">
-            <div class="sub-item-photo-wrap">
-              <img class="sub-item-photo" src="images/doripure_rose_garden.jpg" alt="ドリプレローズガーデンのソファでくつろぐ看板猫" width="1630" height="1227" loading="lazy">
-            </div>
-            <div class="sub-item-top">
-              <div>
-                <p class="sub-item-meta">カフェ・看板猫 · 自然散策 · のんびり休憩</p>
-                <h3 class="sub-item-title">ドリプレローズガーデン</h3>
-                <p class="sub-item-sub">千葉県君津市</p>
-              </div>
-              
-            </div>
-            <p class="sub-item-note">森に囲まれた英国風ローズガーデン。お庭やカフェで気持ちよさそうにくつろぐ看板猫たちにも出会えて、とても癒やされる場所です。</p>
-            <div class="sub-item-actions">
-              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%89%E3%83%AA%E3%83%97%E3%83%AC%E3%83%BB%E3%83%AD%E3%83%BC%E3%82%BA%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3+%E5%8D%83%E8%91%89%E7%9C%8C%E5%90%9B%E6%B4%A5%E5%B8%82" target="_blank" rel="noopener noreferrer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Googleマップで見る ↗</span>
-              </a>
-            </div>
-          </article>
-          <article class="cool-card sub-item-card" data-item-id="spot-byobugaura">
-            <div class="sub-item-photo-wrap">
-              <img class="sub-item-photo" src="images/byobugaura.jpg" alt="海沿いに切り立つ屏風ヶ浦の幾重にも重なる地層と断崖" width="1632" height="1224" loading="lazy">
-            </div>
-            <div class="sub-item-top">
-              <div>
-                <p class="sub-item-meta">自然・絶景 · 海沿いドライブ · 地層</p>
-                <h3 class="sub-item-title">屏風ヶ浦</h3>
-                <p class="sub-item-sub">千葉県銚子市</p>
-              </div>
-              
-            </div>
-            <p class="sub-item-note">海沿いに何層にも重なる断崖がずっと続く迫力ある景色。潮風にあたりながら雄大な自然のスケールを間近に感じられます。</p>
-            <div class="sub-item-actions">
-              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E9%A2%A8%E3%83%B6%E6%B5%A6+%E5%8D%83%E8%91%89%E7%9C%8C%E9%8A%9A%E5%AD%90%E5%B8%82" target="_blank" rel="noopener noreferrer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Googleマップで見る ↗</span>
-              </a>
-            </div>
-          </article>
-          <article class="cool-card sub-item-card" data-item-id="spot-kitte-garden">
-            <div class="sub-item-photo-wrap">
-              <img class="sub-item-photo" src="images/kitte_garden.jpg" alt="KITTEガーデンから望むライトアップされた東京駅丸の内駅舎の夜景" width="1731" height="1154" loading="lazy">
-            </div>
-            <div class="sub-item-top">
-              <div>
-                <p class="sub-item-meta">夜景・街ぶら · 屋上庭園 · 東京駅ビュー</p>
-                <h3 class="sub-item-title">KITTEガーデン</h3>
-                <p class="sub-item-sub">東京都千代田区丸の内</p>
-              </div>
-              <span class="sub-item-highlight">おすすめ夜景</span>
-            </div>
-            <p class="sub-item-note">丸の内駅舎の赤レンガと丸天井、背後にそびえる高層ビル群の夜景を一望できる屋上庭園。電車の行き来も眺められて飽きないスポットです。</p>
-            <div class="sub-item-actions">
-              <a class="sub-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=KITTE%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8C%BA%E4%B8%B8%E3%81%AE%E5%86%85" target="_blank" rel="noopener noreferrer">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Googleマップで見る ↗</span>
-              </a>
-            </div>
-          </article>
         </div>
       </section>
     </div>
 
     <footer class="site-footer">
       <span>© 2026 入名忘（いなぼ） · Inabo's Personal Website</span>
-      <button class="secret-hint-btn" id="footerSecretTrigger" type="button" title="5回タップで…？">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
-        </svg>
-        <span>星を5回タップ…</span>
-      </button>
+      <span class="footer-secret-hint">✧を5回タップ…</span>
     </footer>
   </main>
 
@@ -1992,32 +1899,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- 隠しミニゲーム モーダル -->
-  <div class="game-overlay" id="gameOverlay" aria-hidden="true">
-    <div class="game-modal">
-      <div class="game-head">
-        <h3 class="game-title">アイスドロップ・キャッチ</h3>
-        <button class="game-close" id="closeGame" type="button" aria-label="ミニゲームを閉じる">×</button>
-      </div>
-
-      <div class="game-stats">
-        <span>SCORE: <strong id="scoreVal">0</strong></span>
-        <span>BEST: <strong id="bestVal">0</strong></span>
-      </div>
-
-      <div class="canvas-wrap">
-        <canvas id="gameCanvas" width="380" height="320"></canvas>
-        <div class="game-over-screen" id="gameOverScreen">
-          <strong style="font-size: 18px;">GAME OVER</strong>
-          <span id="finalScoreText" style="font-size: 13px; color: #94a3b8;">SCORE: 0</span>
-          <button class="btn-primary" id="restartBtn" type="button">もう一回あそぶ</button>
-        </div>
-      </div>
-
-      <p class="game-guide">指でスライド（または左右キー）でバーを動かし、水色ドロップと星をキャッチ！赤い×は避けてね。</p>
-    </div>
-  </div>
 
   <script>
     function safeGetStorage(key) {
@@ -2233,7 +2114,7 @@
         "uniform vec3 uFlat, uT0, uT1, uT2, uT3;",
         "float sdRR(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }",
         "vec3 TINT(vec2 q){ float ix = floor((q.x - uBar.x) / uBar.y); vec3 tc = uT0; if (ix > 0.5) tc = uT1; if (ix > 1.5) tc = uT2; if (ix > 2.5) tc = uT3; return tc; }",
-        "vec3 under(vec2 q){ vec2 uv = clamp(q / uSize, 0.0, 1.0); vec3 realBg = texture2D(uBg, uv).rgb; float pr = 0.5 * (uBar.w - uBar.z); float dPill = sdRR(q - vec2(uBar.x + 2.0 * uBar.y, uBar.z + pr), vec2(2.0 * uBar.y, pr), pr); float inPill = 1.0 - smoothstep(-0.5, 0.5, dPill); vec3 base = mix(realBg, mix(realBg, uFlat, 0.42), inPill); return mix(base, TINT(q), texture2D(uGlyph, uv).a); }",
+        "vec3 under(vec2 q){ vec2 uv = clamp(q / uSize, 0.0, 1.0); vec3 realBg = texture2D(uBg, uv).rgb; float pr = 0.5 * (uBar.w - uBar.z); float dPill = sdRR(q - vec2(uBar.x + 2.0 * uBar.y, uBar.z + pr), vec2(2.0 * uBar.y, pr), pr); float inPill = 1.0 - smoothstep(-0.5, 0.5, dPill); float tintMix = mix(1.0, 0.42, smoothstep(0.0, 0.55, uGlass)); vec3 base = mix(realBg, mix(realBg, uFlat, tintMix), inPill); return mix(base, TINT(q), texture2D(uGlyph, uv).a); }",
         "void main(){",
         "  if (uGlass <= 0.001){ gl_FragColor = vec4(0.0); return; }",
         "  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;",
@@ -2261,7 +2142,7 @@
         "  float line = (1.0 - smoothstep(0.3, 1.1, s)) * smoothstep(0.2, 0.8, dot(n, vec2(-0.7071, -0.7071)));",
         "  gc = mix(gc, vec3(1.0), line * 0.85 * uGlass);",
         "  gc *= 1.0 - 0.09 * uGlass * edge * max(dot(n, vec2(0.6, 0.8)), 0.0);",
-        "  float cov = 1.0 - smoothstep(-0.7, 0.7, d);",
+        "  float cov = (1.0 - smoothstep(-0.7, 0.7, d)) * smoothstep(0.0, 0.28, uGlass);",
         "  gl_FragColor = vec4(gc * cov, cov);",
         "}"
       ].join("\n");
@@ -2593,9 +2474,10 @@
       }
     }
 
-    function springStep(x, v, t, dt) {
-      const y = x - t, b = v + SPRING_K * y, e = Math.exp(-SPRING_K * dt);
-      return [t + (y + b * dt) * e, (v - SPRING_K * b * dt) * e];
+    function springStep(x, v, t, dt, k) {
+      const stiffness = k || SPRING_K;
+      const y = x - t, b = v + stiffness * y, e = Math.exp(-stiffness * dt);
+      return [t + (y + b * dt) * e, (v - stiffness * b * dt) * e];
     }
     function smoothstep(a, b, x) {
       const t = Math.min(Math.max((x - a) / (b - a), 0), 1);
@@ -2745,7 +2627,8 @@
 
       if (animating && !dragging && Math.abs(lx - cellX(sel)) < 8) animating = false;
 
-      const sg = springStep(gA, gv, (held || dragging || animating) ? 1 : 0, dt);
+      const glassTarget = (held || dragging || animating) ? 1 : 0;
+      const sg = springStep(gA, gv, glassTarget, dt, glassTarget === 0 ? 10 : SPRING_K);
       gA = Math.min(Math.max(sg[0], 0), 1);
       gv = sg[1];
       const g = gA;
@@ -2764,7 +2647,7 @@
       indicator.setAttribute("height", String(h0));
       indicator.setAttribute("rx", String(h0 / 2));
       indicator.setAttribute("ry", String(h0 / 2));
-      indicator.setAttribute("opacity", String(gl ? 1 - smoothstep(0, 0.25, g) : 1));
+      indicator.setAttribute("opacity", String(gl ? 1 - smoothstep(0.14, 0.38, g) : 1));
 
       const theme = getGlassTheme();
       let flatR = 0, flatG = 0, flatB = 0, flatSum = 0;
@@ -3752,16 +3635,16 @@
 
     // ===== 今日の運勢おみくじ（10種類・ボタンを押して初めて抽選） =====
     const fortunes = [
-      "大吉 ― 今日は何をしてもうまくいく予感！",
-      "イナ吉 ― 入名忘パワーで今日は絶好調！",
-      "綱吉 ― 思わぬところでラッキーなご縁が巡ってくる日！",
+      "大吉 ― おめでとう🎉！",
+      "イナ吉 ― ワンチャンいいことあるかも！",
+      "綱吉 ― 生類憐みの令！",
       "中吉 ― ちょうどよく穏やかでいい一日",
       "小吉 ― ささやかな良いことが見つかりそう",
-      "吉 ― マイペースに進めばバッチリ",
-      "末吉 ― のんびり過ごすほど運気アップ",
+      "吉 ― 無理せずに",
+      "末吉 ― おいしいものたべよう!",
       "水色吉 ― 気分すっきり爽やかな一日",
-      "お絵かき吉 ― ひらめきがどんどん湧いてくる！",
-      "凶 ― 逆にレア！ここから上がるだけ"
+      "お絵かき吉 ― 絵を描こう！",
+      "凶 ― 逆にレア😭"
     ];
     let fortuneIdx = -1;
     const drawingPrompt = document.getElementById("drawingPrompt");
@@ -3798,240 +3681,6 @@
         }
       });
     });
-
-    // ===== 隠しコマンド（フッターの星を5回連続タップ / PCで「inabo」入力） =====
-    const footerSecretTrigger = document.getElementById("footerSecretTrigger");
-    const gameOverlay = document.getElementById("gameOverlay");
-    const closeGame = document.getElementById("closeGame");
-    let tapCount = 0;
-    let tapTimer;
-    let keyBuffer = "";
-
-    function handleSecretTap() {
-      tapCount++;
-      clearTimeout(tapTimer);
-      tapTimer = setTimeout(function () {
-        tapCount = 0;
-      }, 2000);
-
-      if (tapCount >= 5) {
-        tapCount = 0;
-        openMiniGame();
-      }
-    }
-
-    footerSecretTrigger.addEventListener("click", handleSecretTap);
-
-    document.addEventListener("keydown", function (e) {
-      if (gameOverlay.classList.contains("open")) return;
-      if (document.body.getAttribute("data-dino-open") === "true") return;
-      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-      if (e.key.length === 1) {
-        keyBuffer = (keyBuffer + e.key.toLowerCase()).slice(-5);
-        if (keyBuffer === "inabo") {
-          keyBuffer = "";
-          openMiniGame();
-        }
-      }
-    });
-
-    // ===== ミニゲーム本体（アイスドロップ・キャッチ） =====
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-    const scoreVal = document.getElementById("scoreVal");
-    const bestVal = document.getElementById("bestVal");
-    const gameOverScreen = document.getElementById("gameOverScreen");
-    const finalScoreText = document.getElementById("finalScoreText");
-    const restartBtn = document.getElementById("restartBtn");
-
-    let bestScore = Number(safeGetStorage("inabo_minigame_best") || 0);
-    bestVal.textContent = String(bestScore);
-
-    let animId = null;
-    let running = false;
-    let score = 0;
-    let frame = 0;
-    let playerX = canvas.width / 2;
-    const playerW = 76;
-    const playerH = 12;
-    let items = [];
-    const keys = { left: false, right: false };
-
-    function resetGame() {
-      score = 0;
-      frame = 0;
-      items = [];
-      playerX = canvas.width / 2;
-      running = true;
-      scoreVal.textContent = "0";
-      gameOverScreen.classList.remove("show");
-    }
-
-    function openMiniGame() {
-      gameOverlay.classList.add("open");
-      gameOverlay.setAttribute("aria-hidden", "false");
-      resetGame();
-      cancelAnimationFrame(animId);
-      loop();
-    }
-
-    function closeMiniGame() {
-      running = false;
-      cancelAnimationFrame(animId);
-      gameOverlay.classList.remove("open");
-      gameOverlay.setAttribute("aria-hidden", "true");
-    }
-
-    closeGame.addEventListener("click", closeMiniGame);
-    restartBtn.addEventListener("click", function () {
-      resetGame();
-      cancelAnimationFrame(animId);
-      loop();
-    });
-
-    function movePlayerToClientX(clientX) {
-      const rect = canvas.getBoundingClientRect();
-      const ratio = canvas.width / rect.width;
-      const x = (clientX - rect.left) * ratio;
-      playerX = Math.max(playerW / 2, Math.min(canvas.width - playerW / 2, x));
-    }
-
-    canvas.addEventListener("mousemove", function (e) {
-      if (running) movePlayerToClientX(e.clientX);
-    });
-
-    canvas.addEventListener("touchstart", function (e) {
-      if (running && e.touches[0]) {
-        e.preventDefault();
-        movePlayerToClientX(e.touches[0].clientX);
-      }
-    }, { passive: false });
-
-    canvas.addEventListener("touchmove", function (e) {
-      if (running && e.touches[0]) {
-        e.preventDefault();
-        movePlayerToClientX(e.touches[0].clientX);
-      }
-    }, { passive: false });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowLeft") keys.left = true;
-      if (e.key === "ArrowRight") keys.right = true;
-    });
-
-    document.addEventListener("keyup", function (e) {
-      if (e.key === "ArrowLeft") keys.left = false;
-      if (e.key === "ArrowRight") keys.right = false;
-    });
-
-    function spawnItem() {
-      const r = Math.random();
-      let type = "ice";
-      if (r < 0.23) type = "blot";
-      else if (r < 0.36) type = "star";
-
-      const palette = ["#38bdf8", "#7dd3fc", "#e2e8f0", "#0ea5e9"];
-      items.push({
-        x: 22 + Math.random() * (canvas.width - 44),
-        y: -16,
-        speed: 2.2 + Math.min(3.4, score * 0.014) + Math.random() * 1.1,
-        type: type,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        r: type === "star" ? 11 : 10
-      });
-    }
-
-    function loop() {
-      if (!running) return;
-      frame++;
-
-      if (keys.left) playerX -= 6;
-      if (keys.right) playerX += 6;
-      playerX = Math.max(playerW / 2, Math.min(canvas.width - playerW / 2, playerX));
-
-      const spawnInterval = Math.max(16, 36 - Math.floor(score / 30));
-      if (frame % spawnInterval === 0) spawnItem();
-
-      ctx.fillStyle = "#0b111a";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = "rgba(125, 211, 252, 0.08)";
-      ctx.lineWidth = 1;
-      for (let gy = 32; gy < canvas.height; gy += 32) {
-        ctx.beginPath();
-        ctx.moveTo(0, gy);
-        ctx.lineTo(canvas.width, gy);
-        ctx.stroke();
-      }
-
-      const py = canvas.height - 28;
-      ctx.fillStyle = "#e2e8f0";
-      ctx.beginPath();
-      if (ctx.roundRect) {
-        ctx.roundRect(playerX - playerW / 2, py, playerW, playerH, 6);
-      } else {
-        ctx.rect(playerX - playerW / 2, py, playerW, playerH);
-      }
-      ctx.fill();
-
-      for (let i = items.length - 1; i >= 0; i--) {
-        const it = items[i];
-        it.y += it.speed;
-
-        if (it.type === "blot") {
-          ctx.fillStyle = "#ef4444";
-          ctx.beginPath();
-          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 12px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("×", it.x, it.y + 0.5);
-        } else if (it.type === "star") {
-          ctx.fillStyle = "#7dd3fc";
-          ctx.font = "18px sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText("✦", it.x, it.y);
-        } else {
-          ctx.fillStyle = it.color;
-          ctx.beginPath();
-          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (
-          it.y + it.r >= py &&
-          it.y - it.r <= py + playerH &&
-          it.x + it.r >= playerX - playerW / 2 &&
-          it.x - it.r <= playerX + playerW / 2
-        ) {
-          if (it.type === "blot") {
-            running = false;
-            if (score > bestScore) {
-              bestScore = score;
-              safeSetStorage("inabo_minigame_best", String(bestScore));
-              bestVal.textContent = String(bestScore);
-            }
-            finalScoreText.textContent = "SCORE: " + score;
-            gameOverScreen.classList.add("show");
-            return;
-          } else {
-            score += it.type === "star" ? 30 : 10;
-            scoreVal.textContent = String(score);
-            items.splice(i, 1);
-            continue;
-          }
-        }
-
-        if (it.y > canvas.height + 24) {
-          items.splice(i, 1);
-        }
-      }
-
-      animId = requestAnimationFrame(loop);
-    }
 
     // ===== プロフィールアイコン5回タップで起動する 3D恐竜ゲーム（T-REX RUNNER 3D） =====
     (function () {
