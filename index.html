@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- なにみてるんだよ😡 -->
+<!-- なにみてんだよ😡 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -1002,7 +1002,7 @@
       left: 50%;
       bottom: max(4px, env(safe-area-inset-bottom, 4px));
       transform: translate3d(-50%, 0, 0) scale(1);
-      width: min(424px, 100vw);
+      width: min(512px, 100vw);
       height: 112px;
       z-index: 70;
       opacity: 1;
@@ -1359,6 +1359,10 @@
           <aside class="cool-card">
             <h3 class="room-title" style="font-size: 16px; margin-bottom: 12px;">おしらせ帳</h3>
             <ul class="log-list">
+              <li>
+                <span class="log-date">2026.12.08</span>
+                <span>趣味についての詳しいページを追加しました!</span>
+              </li>
               <li>
                 <span class="log-date">2026.12.06</span>
                 <span>入名忘のホームページ開設しました!</span>
@@ -2300,7 +2304,7 @@
     let L = { W: 380, H: 112, bw: 380, bx: 0, by: 23, cw: 95, cy: 56 };
     function layoutGlass() {
       const rect = dockWrap.getBoundingClientRect();
-      const W = Math.max(280, Math.round(rect.width || Math.min(424, window.innerWidth)));
+      const W = Math.max(280, Math.round(rect.width || Math.min(512, window.innerWidth)));
       const H = Math.max(100, Math.round(rect.height || 112));
       const bw = Math.min(380, W - 16);
       L = { W: W, H: H, bw: bw, bx: (W - bw) / 2, by: (H - BH) / 2, cw: bw / 4 };
@@ -2661,11 +2665,12 @@
       last = now;
       const dragging = !!(drag && drag.moved);
       const minC = cellX(0), maxC = cellX(3);
+      const maxOver = Math.min(10, Math.max(4, L.bx - 2));
 
       if (dragging) {
         let ft = drag.base + drag.raw;
-        if (ft < minC) ft = minC - (minC - ft) * 0.35;
-        else if (ft > maxC) ft = maxC + (ft - maxC) * 0.35;
+        if (ft < minC) ft = minC - maxOver * Math.tanh(((minC - ft) * 0.35) / maxOver);
+        else if (ft > maxC) ft = maxC + maxOver * Math.tanh(((ft - maxC) * 0.35) / maxOver);
         const p0 = lx;
         lx += (ft - lx) * (1 - Math.exp(-22 * dt));
         vx = (lx - p0) / Math.max(dt, 1e-3);
@@ -2682,6 +2687,14 @@
         }
       }
 
+      if (lx < minC - maxOver) {
+        lx = minC - maxOver;
+        if (vx < 0) vx = 0;
+      } else if (lx > maxC + maxOver) {
+        lx = maxC + maxOver;
+        if (vx > 0) vx = 0;
+      }
+
       if (animating && !dragging && Math.abs(lx - cellX(sel)) < 8) animating = false;
 
       const glassTarget = (held || dragging || animating) ? 1 : 0;
@@ -2691,12 +2704,25 @@
       const g = gA;
 
       const flatW = L.cw - 8, lensW = L.cw * 1.48;
-      const wv = Math.min(Math.abs(vx) * 0.035, 16) * g;
-      const ls = Math.min(Math.max(lag, -56), 56) * g;
+      const wv = Math.min(Math.abs(vx) * 0.028, 12) * g;
+      const ls = Math.min(Math.max(lag, -24), 24) * g;
       const w0 = flatW + (lensW - flatW) * g + wv;
       const h0 = FLAT_H + (LENS_H - FLAT_H) * g;
-      const left = Math.min(lx, lx + ls) - w0 / 2;
-      const right = Math.max(lx, lx + ls) + w0 / 2;
+      let left = Math.min(lx, lx + ls) - w0 / 2;
+      let right = Math.max(lx, lx + ls) + w0 / 2;
+      const edgePad = 2;
+      if (minC - lensW / 2 >= edgePad && maxC + lensW / 2 <= L.W - edgePad) {
+        if (left < edgePad) {
+          const shift = edgePad - left;
+          left = edgePad;
+          right = Math.min(L.W - edgePad, right + shift);
+        }
+        if (right > L.W - edgePad) {
+          const shift = right - (L.W - edgePad);
+          right = L.W - edgePad;
+          left = Math.max(edgePad, left - shift);
+        }
+      }
 
       indicator.setAttribute("x", String(left));
       indicator.setAttribute("y", String(L.cy - h0 / 2));
