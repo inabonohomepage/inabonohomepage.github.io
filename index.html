@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
-<!-- なにみてんだよ😡 -->
+<!-- なにみてるんだよ😡 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -2733,11 +2733,13 @@
       indicator.setAttribute("opacity", String(gl ? 1 - smoothstep(0.14, 0.38, g) : 1));
 
       const theme = getGlassTheme();
+      const pillBg = theme === THEME_MIDNIGHT ? [17 / 255, 24 / 255, 39 / 255] : [1, 1, 1];
+      const selRate = dragging ? 28 : 16;
       let flatR = 0, flatG = 0, flatB = 0, flatSum = 0;
       let maxSelDelta = 0;
       for (let i = 0; i < 4; i++) {
         const targetW = !dragging && i === sel ? 1 : 0;
-        selW[i] += (targetW - selW[i]) * (1 - Math.exp(-16 * dt));
+        selW[i] += (targetW - selW[i]) * (1 - Math.exp(-selRate * dt));
         maxSelDelta = Math.max(maxSelDelta, Math.abs(targetW - selW[i]));
         const tabCol = theme.tabs[i];
         const flatCol = theme.flats[i];
@@ -2757,10 +2759,13 @@
         if (gl && uT[i]) gl.uniform3f(uT[i], t[0], t[1], t[2]);
       }
       if (flatSum > 0.001) {
-        flatR /= flatSum; flatG /= flatSum; flatB /= flatSum;
+        const r0 = flatR / flatSum, g0 = flatG / flatSum, b0 = flatB / flatSum;
+        const tintK = Math.min(1, Math.max(0, flatSum));
+        flatR = pillBg[0] + (r0 - pillBg[0]) * tintK;
+        flatG = pillBg[1] + (g0 - pillBg[1]) * tintK;
+        flatB = pillBg[2] + (b0 - pillBg[2]) * tintK;
       } else {
-        const fb = theme.flats[sel] || theme.flats[0];
-        flatR = fb[0]; flatG = fb[1]; flatB = fb[2];
+        flatR = pillBg[0]; flatG = pillBg[1]; flatB = pillBg[2];
       }
       indicator.setAttribute(
         "fill",
