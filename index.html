@@ -1371,6 +1371,32 @@
           </aside>
         </div>
       </section>
+      <!-- 04 よくある質問 -->
+      <section class="section" id="faq">
+        <div class="sec-head">
+          <h2 class="sec-title">よくある質問</h2>
+          <span class="sec-en">04 / Q&amp;A</span>
+        </div>
+
+        <article class="cool-card">
+          <div class="prompt-row" style="padding-top: 0; border-top: none; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <div class="hobby-illu tint-ice" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="room-title" style="margin-bottom: 2px;">Q&amp;A（よくある質問）</h3>
+                <p class="room-desc">よくある質問をまとめたQ&amp;Aページを用意しています。</p>
+              </div>
+            </div>
+            <button class="prompt-btn" type="button" data-subpage="faq" aria-label="よくある質問 Q&amp;Aページへ">Q&amp;Aページを見る →</button>
+          </div>
+        </article>
+      </section>
     </div>
 
     <!-- 趣味別サブページビュー -->
@@ -1930,6 +1956,60 @@
           </article>
         </div>
       </section>
+      <section class="subpage-section" id="page-faq" data-page-id="faq" hidden>
+        <div class="subpage-hero">
+          <div class="subpage-hero-head">
+            <div class="hobby-illu tint-ice">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+            </div>
+            <div>
+              <p class="hero-kicker subpage-kicker">04 / Q&amp;A</p>
+              <h1 class="subpage-title">よくある質問（Q&amp;A）</h1>
+            </div>
+          </div>
+          <p class="subpage-lead">サイトや活動についてのよくある質問と回答のまとめです（現在は仮の質問を掲載しています）。</p>
+        </div>
+
+        <div class="sub-items-grid" id="grid-faq">
+          <article class="cool-card sub-item-card" data-item-id="faq-1">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">仮の質問 01 · サイト全般</p>
+                <h3 class="sub-item-title">仮の質問1：ここに質問のタイトルが入りますか？</h3>
+                <p class="sub-item-sub">サイト全般（仮）</p>
+              </div>
+              <span class="sub-item-highlight">Q1</span>
+            </div>
+            <p class="sub-item-note">仮の回答1：これは仮の回答テキストです。サイトの使い方や自己紹介に関する補足などをここに記載できます。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="faq-2">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">仮の質問 02 · お絵かき部屋</p>
+                <h3 class="sub-item-title">仮の質問2：ピクトセンスの部屋には誰でも参加できますか？</h3>
+                <p class="sub-item-sub">ピクトセンス（仮）</p>
+              </div>
+              <span class="sub-item-highlight">Q2</span>
+            </div>
+            <p class="sub-item-note">仮の回答2：これは仮の回答テキストです。部屋のルールや雰囲気、参加するときの注意点などを自由に入力できます。</p>
+          </article>
+          <article class="cool-card sub-item-card" data-item-id="faq-3">
+            <div class="sub-item-top">
+              <div>
+                <p class="sub-item-meta">仮の質問 03 · その他</p>
+                <h3 class="sub-item-title">仮の質問3：質問や連絡はどこから送れますか？</h3>
+                <p class="sub-item-sub">リンク・連絡（仮）</p>
+              </div>
+              <span class="sub-item-highlight">Q3</span>
+            </div>
+            <p class="sub-item-note">仮の回答3：これは仮の回答テキストです。XやInstagramなどのSNSリンク、問い合わせ方法などを案内できます。</p>
+          </article>
+        </div>
+      </section>
     </div>
 
     <footer class="site-footer">
@@ -1996,7 +2076,7 @@
     }
 
     // ===== ページ切替（ホーム ⇔ 趣味別サブページ） =====
-    const VALID_SUBPAGES = ["drawing", "music", "gadgets", "outings"];
+    const VALID_SUBPAGES = ["drawing", "music", "gadgets", "outings", "faq"];
     let currentPage = "home";
     const homeView = document.getElementById("homeView");
     const subpageView = document.getElementById("subpageView");
