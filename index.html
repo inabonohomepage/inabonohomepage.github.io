@@ -245,6 +245,10 @@
       pointer-events: none;
     }
 
+    .logo-video.logo-unverified {
+      opacity: 0;
+    }
+
     .logo-video.keyed-hidden {
       position: absolute;
       inset: 0;
@@ -1146,7 +1150,7 @@
           <div class="logo-video-wrap">
             <video
               id="logoAnimVideo"
-              class="logo-video"
+              class="logo-video logo-unverified"
               muted
               playsinline
               preload="auto"
@@ -3664,19 +3668,131 @@
     let logoUDark = null;
     let logoKeyReady = false;
     let logoLoopTimer = null;
+    let logoHasGoodFrame = false;
+    let logoUseStaging2D = false;
+    let logoConsecutiveBadFrames = 0;
+    let logoFrameTick = 0;
+    let logoForceVerify = true;
+    let logoFallbackWatchdog = null;
+    let logoStagingCanvas = null;
+    let logoStagingCtx = null;
+    let logoProbeCanvas = null;
+    let logoProbeCtx = null;
+    const logoCornerPixel = new Uint8Array(4);
+    const MAX_BAD_LOGO_FRAMES = 24;
+
+    function isWhiteCornerPixel(r, g, b, a) {
+      if (a < 235) return false;
+      const minC = Math.min(r, g, b);
+      const maxC = Math.max(r, g, b);
+      return minC >= 200 && (maxC - minC) <= 36;
+    }
+
+    function probeVideoWhiteCorners2D() {
+      if (!logoAnimVideo || logoAnimVideo.readyState < 2 || logoAnimVideo.seeking) return false;
+      if (!logoAnimVideo.videoWidth || !logoAnimVideo.videoHeight) return false;
+      try {
+        if (!logoProbeCanvas) {
+          logoProbeCanvas = document.createElement("canvas");
+          logoProbeCanvas.width = 64;
+          logoProbeCanvas.height = 36;
+          logoProbeCtx = logoProbeCanvas.getContext("2d", { willReadFrequently: true });
+        }
+        if (!logoProbeCtx) return false;
+        logoProbeCtx.clearRect(0, 0, 64, 36);
+        logoProbeCtx.drawImage(logoAnimVideo, 0, 0, 64, 36);
+        const pts = [[2, 2], [61, 2], [2, 33], [61, 33]];
+        for (let i = 0; i < pts.length; i++) {
+          const d = logoProbeCtx.getImageData(pts[i][0], pts[i][1], 1, 1).data;
+          if (!isWhiteCornerPixel(d[0], d[1], d[2], d[3])) return false;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function drawVideoToStaging2D(targetW, targetH) {
+      try {
+        if (!logoStagingCanvas) {
+          logoStagingCanvas = document.createElement("canvas");
+          logoStagingCtx = logoStagingCanvas.getContext("2d", { willReadFrequently: true });
+        }
+        if (!logoStagingCtx) return { valid: false, canvas: null };
+        if (logoStagingCanvas.width !== targetW || logoStagingCanvas.height !== targetH) {
+          logoStagingCanvas.width = targetW;
+          logoStagingCanvas.height = targetH;
+        }
+        logoStagingCtx.clearRect(0, 0, targetW, targetH);
+        logoStagingCtx.drawImage(logoAnimVideo, 0, 0, targetW, targetH);
+        const padX = Math.min(4, Math.max(1, Math.floor(targetW * 0.01)));
+        const padY = Math.min(4, Math.max(1, Math.floor(targetH * 0.01)));
+        const pts = [
+          [padX, padY],
+          [targetW - 1 - padX, padY],
+          [padX, targetH - 1 - padY],
+          [targetW - 1 - padX, targetH - 1 - padY]
+        ];
+        for (let i = 0; i < pts.length; i++) {
+          const d = logoStagingCtx.getImageData(pts[i][0], pts[i][1], 1, 1).data;
+          if (!isWhiteCornerPixel(d[0], d[1], d[2], d[3])) {
+            return { valid: false, canvas: logoStagingCanvas };
+          }
+        }
+        return { valid: true, canvas: logoStagingCanvas };
+      } catch (e) {
+        return { valid: false, canvas: null };
+      }
+    }
+
+    function checkKeyedCanvasCornersGL(targetW, targetH) {
+      if (!logoGl) return false;
+      try {
+        const padX = Math.min(4, Math.max(1, Math.floor(targetW * 0.01)));
+        const padY = Math.min(4, Math.max(1, Math.floor(targetH * 0.01)));
+        const pts = [
+          [padX, padY],
+          [targetW - 1 - padX, targetH - 1 - padY]
+        ];
+        for (let i = 0; i < pts.length; i++) {
+          logoGl.readPixels(pts[i][0], pts[i][1], 1, 1, logoGl.RGBA, logoGl.UNSIGNED_BYTE, logoCornerPixel);
+          if (logoCornerPixel[3] > 24) return false;
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
 
     function initLogoKeyWebGL() {
       if (!logoKeyCanvas || !logoAnimVideo || logoKeyReady) return;
+      if (!logoKeyCanvas.getAttribute("data-ctx-bound")) {
+        logoKeyCanvas.setAttribute("data-ctx-bound", "1");
+        logoKeyCanvas.addEventListener("webglcontextlost", function (e) {
+          e.preventDefault();
+          logoKeyReady = false;
+          logoGl = null;
+          logoForceVerify = true;
+          logoKeyCanvas.classList.remove("active");
+          logoAnimVideo.classList.remove("keyed-hidden");
+        });
+        logoKeyCanvas.addEventListener("webglcontextrestored", function () {
+          logoForceVerify = true;
+          initLogoKeyWebGL();
+          renderLogoKeyFrame();
+        });
+      }
       try {
         logoGl = logoKeyCanvas.getContext("webgl", {
           alpha: true,
           premultipliedAlpha: true,
+          preserveDrawingBuffer: true,
           antialias: false
         });
       } catch (e) {
         logoGl = null;
       }
-      if (!logoGl) return;
+      if (!logoGl || logoGl.isContextLost()) return;
 
       const vsSrc = "attribute vec2 aP; varying vec2 vUv; void main(){ vUv = vec2(aP.x * 0.5 + 0.5, 0.5 - aP.y * 0.5); gl_Position = vec4(aP, 0.0, 1.0); }";
       const fsSrc = [
@@ -3701,15 +3817,35 @@
 
       function mkShader(type, src) {
         const s = logoGl.createShader(type);
+        if (!s) return null;
         logoGl.shaderSource(s, src);
         logoGl.compileShader(s);
+        if (!logoGl.getShaderParameter(s, logoGl.COMPILE_STATUS)) {
+          logoGl.deleteShader(s);
+          return null;
+        }
         return s;
       }
 
+      const vs = mkShader(logoGl.VERTEX_SHADER, vsSrc);
+      const fs = mkShader(logoGl.FRAGMENT_SHADER, fsSrc);
+      if (!vs || !fs) {
+        if (vs) logoGl.deleteShader(vs);
+        if (fs) logoGl.deleteShader(fs);
+        return;
+      }
+
       const prog = logoGl.createProgram();
-      logoGl.attachShader(prog, mkShader(logoGl.VERTEX_SHADER, vsSrc));
-      logoGl.attachShader(prog, mkShader(logoGl.FRAGMENT_SHADER, fsSrc));
+      if (!prog) return;
+      logoGl.attachShader(prog, vs);
+      logoGl.attachShader(prog, fs);
       logoGl.linkProgram(prog);
+      if (!logoGl.getProgramParameter(prog, logoGl.LINK_STATUS)) {
+        logoGl.deleteProgram(prog);
+        logoGl.deleteShader(vs);
+        logoGl.deleteShader(fs);
+        return;
+      }
       logoGl.useProgram(prog);
 
       const buf = logoGl.createBuffer();
@@ -3725,34 +3861,108 @@
       logoGl.texParameteri(logoGl.TEXTURE_2D, logoGl.TEXTURE_MAG_FILTER, logoGl.LINEAR);
       logoGl.texParameteri(logoGl.TEXTURE_2D, logoGl.TEXTURE_WRAP_S, logoGl.CLAMP_TO_EDGE);
       logoGl.texParameteri(logoGl.TEXTURE_2D, logoGl.TEXTURE_WRAP_T, logoGl.CLAMP_TO_EDGE);
+      logoGl.pixelStorei(logoGl.UNPACK_FLIP_Y_WEBGL, false);
+      logoGl.pixelStorei(logoGl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
 
       logoUDark = logoGl.getUniformLocation(prog, "uDark");
       logoGl.uniform1i(logoGl.getUniformLocation(prog, "uTex"), 0);
       logoKeyReady = true;
     }
 
+    function drawLogoGlSource(srcEl) {
+      while (logoGl.getError() !== logoGl.NO_ERROR) {}
+      logoGl.activeTexture(logoGl.TEXTURE0);
+      logoGl.bindTexture(logoGl.TEXTURE_2D, logoTex);
+      logoGl.pixelStorei(logoGl.UNPACK_FLIP_Y_WEBGL, false);
+      logoGl.pixelStorei(logoGl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      logoGl.texImage2D(logoGl.TEXTURE_2D, 0, logoGl.RGBA, logoGl.RGBA, logoGl.UNSIGNED_BYTE, srcEl);
+      const err = logoGl.getError();
+      logoGl.uniform1f(logoUDark, document.documentElement.classList.contains("midnight") ? 1.0 : 0.0);
+      logoGl.clearColor(0, 0, 0, 0);
+      logoGl.clear(logoGl.COLOR_BUFFER_BIT);
+      logoGl.drawArrays(logoGl.TRIANGLES, 0, 6);
+      return err === logoGl.NO_ERROR;
+    }
+
+    function markLogoFrameAccepted(useCanvas) {
+      logoConsecutiveBadFrames = 0;
+      logoHasGoodFrame = true;
+      logoForceVerify = false;
+      if (logoFallbackWatchdog) {
+        clearTimeout(logoFallbackWatchdog);
+        logoFallbackWatchdog = null;
+      }
+      logoAnimVideo.classList.remove("logo-unverified");
+      if (useCanvas) {
+        logoKeyCanvas.classList.add("active");
+        logoAnimVideo.classList.add("keyed-hidden");
+      } else {
+        logoKeyCanvas.classList.remove("active");
+        logoAnimVideo.classList.remove("keyed-hidden");
+      }
+    }
+
+    function handleInvalidLogoFrame() {
+      logoConsecutiveBadFrames++;
+      logoForceVerify = true;
+      if (logoGl && !logoGl.isContextLost()) {
+        logoGl.clearColor(0, 0, 0, 0);
+        logoGl.clear(logoGl.COLOR_BUFFER_BIT);
+      }
+      logoKeyCanvas.classList.remove("active");
+      logoAnimVideo.classList.remove("keyed-hidden");
+      logoAnimVideo.classList.add("logo-unverified");
+      if (logoConsecutiveBadFrames >= MAX_BAD_LOGO_FRAMES) {
+        showLogoFallback();
+      }
+    }
+
     function renderLogoKeyFrame() {
-      if (!logoKeyReady || !logoGl || !logoAnimVideo || logoAnimVideo.readyState < 2) return;
-      const targetW = Math.min(1280, logoAnimVideo.videoWidth || 1280);
-      const targetH = Math.min(720, logoAnimVideo.videoHeight || 720);
+      if (!logoAnimVideo || (logoFallback && logoFallback.classList.contains("visible"))) return;
+      if (logoAnimVideo.readyState < 2 || logoAnimVideo.seeking || !logoAnimVideo.videoWidth || !logoAnimVideo.videoHeight) return;
+
+      if (!logoKeyReady || !logoGl || logoGl.isContextLost()) {
+        if (probeVideoWhiteCorners2D()) {
+          markLogoFrameAccepted(false);
+        } else {
+          handleInvalidLogoFrame();
+        }
+        return;
+      }
+
+      const targetW = Math.min(1280, logoAnimVideo.videoWidth);
+      const targetH = Math.min(720, logoAnimVideo.videoHeight);
       if (logoKeyCanvas.width !== targetW || logoKeyCanvas.height !== targetH) {
         logoKeyCanvas.width = targetW;
         logoKeyCanvas.height = targetH;
         logoGl.viewport(0, 0, targetW, targetH);
       }
+
+      logoFrameTick++;
+      const shouldVerifyNow = logoForceVerify || !logoHasGoodFrame || logoFrameTick <= 4 || logoAnimVideo.ended || (logoFrameTick % 20 === 0);
+
       try {
-        logoGl.activeTexture(logoGl.TEXTURE0);
-        logoGl.bindTexture(logoGl.TEXTURE_2D, logoTex);
-        logoGl.texImage2D(logoGl.TEXTURE_2D, 0, logoGl.RGBA, logoGl.RGBA, logoGl.UNSIGNED_BYTE, logoAnimVideo);
-        logoGl.uniform1f(logoUDark, document.documentElement.classList.contains("midnight") ? 1.0 : 0.0);
-        logoGl.clearColor(0, 0, 0, 0);
-        logoGl.clear(logoGl.COLOR_BUFFER_BIT);
-        logoGl.drawArrays(logoGl.TRIANGLES, 0, 6);
-        logoKeyCanvas.classList.add("active");
-        logoAnimVideo.classList.add("keyed-hidden");
+        if (!logoUseStaging2D) {
+          const directOk = drawLogoGlSource(logoAnimVideo);
+          if (directOk && (!shouldVerifyNow || checkKeyedCanvasCornersGL(targetW, targetH))) {
+            markLogoFrameAccepted(true);
+            return;
+          }
+        }
+
+        const staged = drawVideoToStaging2D(targetW, targetH);
+        if (staged.valid && staged.canvas) {
+          logoUseStaging2D = true;
+          const stagedOk = drawLogoGlSource(staged.canvas);
+          if (stagedOk && (!shouldVerifyNow || checkKeyedCanvasCornersGL(targetW, targetH))) {
+            markLogoFrameAccepted(true);
+            return;
+          }
+        }
+
+        handleInvalidLogoFrame();
       } catch (e) {
-        logoKeyCanvas.classList.remove("active");
-        logoAnimVideo.classList.remove("keyed-hidden");
+        handleInvalidLogoFrame();
       }
     }
 
@@ -3783,17 +3993,33 @@
     });
 
     function showLogoFallback() {
+      if (logoFallbackWatchdog) {
+        clearTimeout(logoFallbackWatchdog);
+        logoFallbackWatchdog = null;
+      }
       if (logoAnimVideo) logoAnimVideo.style.display = "none";
       if (logoKeyCanvas) logoKeyCanvas.classList.remove("active");
       if (logoFallback) logoFallback.classList.add("visible");
     }
 
+    function armLogoFallbackWatchdog() {
+      if (logoFallbackWatchdog) clearTimeout(logoFallbackWatchdog);
+      logoFallbackWatchdog = setTimeout(function () {
+        if (!logoHasGoodFrame && logoAnimVideo && logoAnimVideo.classList.contains("logo-unverified")) {
+          showLogoFallback();
+        }
+      }, 2800);
+    }
+
     function startLogoAnimation() {
       if (!logoAnimVideo || (logoFallback && logoFallback.classList.contains("visible"))) return;
       initLogoKeyWebGL();
+      armLogoFallbackWatchdog();
       try {
         logoAnimVideo.muted = true;
-        logoAnimVideo.currentTime = 0;
+        if (logoAnimVideo.ended || logoAnimVideo.currentTime > 0.02) {
+          logoAnimVideo.currentTime = 0;
+        }
         const playPromise = logoAnimVideo.play();
         if (playPromise && typeof playPromise.catch === "function") {
           playPromise.catch(function () {});
@@ -3816,8 +4042,15 @@
         initLogoKeyWebGL();
         renderLogoKeyFrame();
       });
+      logoAnimVideo.addEventListener("canplay", function () {
+        initLogoKeyWebGL();
+        renderLogoKeyFrame();
+      });
       logoAnimVideo.addEventListener("play", scheduleLogoKeyLoop);
       logoAnimVideo.addEventListener("playing", scheduleLogoKeyLoop);
+      logoAnimVideo.addEventListener("timeupdate", function () {
+        if (!logoHasGoodFrame) renderLogoKeyFrame();
+      });
       logoAnimVideo.addEventListener("seeked", renderLogoKeyFrame);
       logoAnimVideo.addEventListener("ended", renderLogoKeyFrame);
       if (document.readyState === "complete") {
