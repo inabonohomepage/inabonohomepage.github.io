@@ -30,7 +30,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yusei+Magic&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yusei+Magic&family=Kiwi+Maru:wght@400;500&family=Yomogi&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
 
   <style>
@@ -293,7 +293,7 @@
     /* 「入名忘のホームページ」太めの手書き文字（グレーと水色の中間色＋淡い発光） */
     .hero-title {
       margin: 0;
-      font-family: var(--font-marker);
+      font-family: "Kiwi Maru", var(--font-marker);
       font-size: clamp(32px, 5.4vw, 52px);
       font-weight: 700;
       line-height: 1.24;
@@ -975,6 +975,18 @@
       user-select: none;
     }
 
+    /* 訪問者カウンター */
+    #visitorCounter {
+      font-family: "Yomogi", var(--font-hand);
+      font-weight: 400;
+      font-size: 14.5px;
+    }
+
+    .visitor-counter-num {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
     /* トースト通知 */
     .toast {
       position: fixed;
@@ -1175,11 +1187,11 @@
 
         <div class="hero-copy">
           <h1 class="hero-title">入名忘のホームページ</h1>
-          <p class="hero-kicker">
+          <p class="hero-kicker" id="visitorCounter" aria-live="polite" title="サイトの訪問者数">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
             </svg>
-            Inabo's Personal Website
+            <span>サイトの訪問者数→<span class="visitor-counter-num" id="visitorCountNum">---</span>人</span>
           </p>
           <p class="welcome-lead">入名忘のホームページにようこそ‼️</p>
         </div>
@@ -5454,6 +5466,117 @@
       window.addEventListener("beforeunload", function () {
         cancelAnimationFrame(rafId);
       });
+    })();
+
+    // ===== サイト訪問者カウンター =====
+    (function () {
+      const countEl = document.getElementById("visitorCountNum");
+      const counterWrap = document.getElementById("visitorCounter");
+      if (!countEl || !counterWrap) return;
+
+      const SESSION_KEY = "inabo_visitor_counted_v1";
+      const CACHE_KEY = "inabo_visitor_count_cache_v1";
+      const PRIMARY_NS = "inabonohomepage.github.io";
+      const PRIMARY_KEY = "visits";
+      const FALLBACK_KEY = "inabonohomepage_github_io_visits";
+
+      function safeSessionGet(key) {
+        try {
+          return sessionStorage.getItem(key);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSessionSet(key, val) {
+        try {
+          sessionStorage.setItem(key, val);
+        } catch (e) {}
+      }
+
+      function renderCount(num) {
+        const n = Number(num);
+        if (!Number.isFinite(n) || n < 0) return false;
+        const normalized = Math.floor(n);
+        countEl.textContent = normalized.toLocaleString("ja-JP");
+        safeSetStorage(CACHE_KEY, String(normalized));
+        return true;
+      }
+
+      async function fetchCounterJson(url, timeoutMs) {
+        const controller = typeof AbortController === "function" ? new AbortController() : null;
+        const timer = controller
+          ? setTimeout(function () {
+              controller.abort();
+            }, timeoutMs)
+          : null;
+        try {
+          const res = await fetch(url, {
+            method: "GET",
+            mode: "cors",
+            cache: "no-store",
+            signal: controller ? controller.signal : undefined,
+          });
+          if (!res.ok) return null;
+          const data = await res.json();
+          const rawVal = data ? (data.value !== undefined ? data.value : data.count) : undefined;
+          if (rawVal === undefined || rawVal === null || rawVal === "") return null;
+          const parsed = Number(rawVal);
+          return Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : null;
+        } catch (e) {
+          return null;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
+      async function updateVisitorCounter() {
+        const alreadyCounted = safeSessionGet(SESSION_KEY) === "1";
+        const cachedRaw = safeGetStorage(CACHE_KEY);
+        if (cachedRaw !== null && /^\d+$/.test(cachedRaw)) {
+          renderCount(Number(cachedRaw));
+        }
+
+        const primaryAction = alreadyCounted ? "get" : "hit";
+        let remoteVal = await fetchCounterJson(
+          "https://abacus.jasoncameron.dev/" + primaryAction + "/" + PRIMARY_NS + "/" + PRIMARY_KEY,
+          4500
+        );
+
+        if (remoteVal === null && alreadyCounted) {
+          remoteVal = await fetchCounterJson(
+            "https://abacus.jasoncameron.dev/hit/" + PRIMARY_NS + "/" + PRIMARY_KEY,
+            4500
+          );
+        }
+
+        if (remoteVal === null) {
+          const fallbackAction = alreadyCounted ? "get" : "hit";
+          remoteVal = await fetchCounterJson(
+            "https://countapi.mileshilliard.com/api/v1/" + fallbackAction + "/" + FALLBACK_KEY,
+            4500
+          );
+          if (remoteVal === null && alreadyCounted) {
+            remoteVal = await fetchCounterJson(
+              "https://countapi.mileshilliard.com/api/v1/hit/" + FALLBACK_KEY,
+              4500
+            );
+          }
+        }
+
+        if (remoteVal !== null && renderCount(remoteVal)) {
+          safeSessionSet(SESSION_KEY, "1");
+          return;
+        }
+
+        const parsedCache = cachedRaw !== null ? parseInt(cachedRaw, 10) : 0;
+        const base = Number.isFinite(parsedCache) && parsedCache >= 0 ? parsedCache : 0;
+        const nextLocal = alreadyCounted ? Math.max(1, base) : base + 1;
+        renderCount(nextLocal);
+        safeSessionSet(SESSION_KEY, "1");
+      }
+
+      updateVisitorCounter();
     })();
   </script>
 </body>
